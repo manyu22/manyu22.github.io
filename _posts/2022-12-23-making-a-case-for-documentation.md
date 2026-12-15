@@ -5,7 +5,9 @@ tags: [software, documentation, maintenance]
 share: true
 title: Curious Case of Documentation 
 emoticon: books
+icon: /images/icons/books.jpg
 label: Software
+image: /images/blog_images/documentation-og.jpg
 description: Software is all about maintenance, each line of code is a liability
 ---
 
@@ -13,7 +15,10 @@ I remember seeing a snippet of code for the first time in my school computer lab
 
 After spending a decade in software engineering, I am glad I don't feel that way anymore. But in reality, many people in various job families can relate to that feeling. Code is intended for humans, not machines, and a computer doesn't care in which language a programmer has written the code as long as it receives its share of 0s and 1s. Don't get me wrong, I am not trivializing the complexity of modern-day software. Even the most experienced programmers can find it daunting to navigate through software of decent scale and age. It's not an easy task to wade through layers of boilerplate code, abstractions, encapsulation, inheritance, overridden API models, etc. Reading code is essentially like traversing a graph of n nodes with `O(n)` complexity, but if you're trying to find a specific business context, it can be as exhausting as `O(n^2)` for a fully connected graph.
 
-![]({{ site.url }}/images/blog_images/curious-case-of-documentation.png){:target="_blank"}
+![A felt diagram. Four boxes in a row joined by arrows: HLD, LLD, {code}, then a red striped bar labelled compiler, then machine code. A red bracket over HLD and LLD reads documentation. Brackets below read: for humans (HLD to code), for all (HLD and LLD), for developers (code), and for machines (machine code).](/images/blog_images/documentation-flow-felt.jpg){:width="1360" height="680"}
+
+Illustration made with Google Gemini.
+{:.caption}
 
 The main point is that although code is intended for all humans, it requires a certain level of expertise and skills to understand and work with it. Even developers and programmers may struggle with code at times, so it is best to leave it to those who have the necessary skills and experience. A well-written code is always accompanied by well-written documentation, and it is important that the documentation always accurately reflects the business logic of the code at any given point in time.
 
@@ -31,7 +36,10 @@ Code documentation is an essential part of the software development process, as 
 
 But how ideal is it to keep the documentation up to date with code? Is it an overhead? To be honest, it is not easy, and even if one programmer or engineer lowers the bar or cuts corners, it can start a chain reaction, and before you know it, your documentation and code can easily diverge. The following diagram depicts some of the scenarios in which the two can easily diverge. Various events encountered during the software development journey and product roadmap can easily become reasons to do so. Check the correlation between your code and documentation is 1 `r(code, documentation) = 1` at project start and how it has peaked towards 0 when there was a new feature launch and change in team.
 
-![]({{ site.url }}/images/blog_images/correlation.png){:target="_blank"}
+![A felt line chart of correlation (1 at the bottom, 0 at the top) against elapsed time. A green line along the bottom is labelled Ideal ~1. A grey line, code vs business logic, wobbles just above it; the small gap is labelled tech debt. A red line, docs vs code, starts at the ideal and climbs in steps at flags marked Start, Bug fix, New feature, Docs update and Team change; the large gap is labelled speed of delivery.](/images/blog_images/documentation-correlation-felt.jpg){:width="1360" height="765"}
+
+Illustration made with Google Gemini.
+{:.caption}
 
 So, how to solve this? Answer is documentation as code, your need to build mechanisms and processes that your documentation is treated like code, there is similar scrutiniy as for the code, your build fails if a code updates a peice of class but documentation was not updated. Following are some of the ideas which have evolved over last 4-5 years.
 

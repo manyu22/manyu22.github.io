@@ -5,6 +5,7 @@ tags: [interactive, computing, AI, kids, education]
 share: true
 title: From Sand to Thought
 emoticon: hourglass_flowing_sand
+icon: /images/icons/sil.jpg
 description: We taught sand to think. Here is how, one layer at a time.
 label: Interactive
 kicker: Interactive · 14 chapters

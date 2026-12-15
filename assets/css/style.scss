@@ -117,6 +117,11 @@ a { color: inherit; }
 .epigraph cite { display: block; margin-top: 6px; font: 13px var(--sans); font-style: normal; }
 .emo { margin-right: 7px; }
 img.emoji { width: 1.05em; height: 1.05em; vertical-align: -.16em; }
+img.icon { display: inline-block; object-fit: cover; background: var(--tint); }
+.post-row .title img.icon { width: 32px; height: 32px; border-radius: 7px; margin-right: 11px; vertical-align: -9px; }
+.meta img.icon { width: 22px; height: 22px; border-radius: 5px; margin-right: -2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) img.icon { filter: brightness(.9); } }
+:root[data-theme="dark"] img.icon { filter: brightness(.9); }
 
 /* ── Home ─────────────────────────────────────────── */
 .home-banner {
@@ -231,7 +236,7 @@ img.emoji { width: 1.05em; height: 1.05em; vertical-align: -.16em; }
 .prose blockquote { padding-left: 20px; border-left: 2px solid var(--line); color: var(--soft); font-style: italic; }
 .prose blockquote > :first-child { margin-top: 0; }
 .prose blockquote > :last-child { margin-bottom: 0; }
-.prose img { display: block; margin: 30px auto; border-radius: 6px; }
+.prose img { display: block; margin: 30px auto; border-radius: 6px; height: auto; }
 .prose hr { border: 0; margin: 44px 0; text-align: center; height: auto; }
 .prose hr::before { content: "· · ·"; color: var(--muted); letter-spacing: .6em; font-family: var(--sans); }
 .prose code { font: .84em var(--mono); background: var(--code-bg); padding: .12em .38em; border-radius: 4px; }
@@ -251,7 +256,8 @@ p.hindi-words { font-size: 22px; line-height: 1.85; margin: 0 0 28px; }
 .is-poetry .post-header h1 { font-weight: 400; }
 .poem-lead { text-align: center; font-style: italic; color: var(--soft); font-size: 17.5px; max-width: 30em; margin-left: auto !important; margin-right: auto !important; }
 .prose .figure-square { max-width: 440px; }
-.prose figcaption, .prose .caption { font: 13px var(--sans); color: var(--muted); text-align: center; margin-top: -18px; }
+.prose figcaption, .prose .caption { font: 12.5px var(--sans); color: var(--muted); text-align: center; margin-top: -18px; }
+.prose .caption a { color: inherit; }
 
 .gl {
   position: relative; cursor: help; border-radius: 3px; outline: none;

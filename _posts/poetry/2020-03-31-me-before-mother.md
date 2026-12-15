@@ -5,6 +5,7 @@ tags: [society, environment, inequality, corona]
 share: true
 title: Me before Mother
 emoticon: thought_balloon
+icon: /images/icons/earth.jpg
 label: Essay · Poetry
 description: Musing around pandemic, nature, greed, mythology, balance, et al.
 ---
@@ -12,8 +13,10 @@ As the world fights the corona virus pandemic, our global civilization turns int
 
 What about peace of mind? What about equity? We turn a blind side to the problems like climate change. We have a geological epoch named on us Anthropocene, which is becoming synonymous with the sixth mass extinction.
 
-![Deforestation in Central Kalimantan](https://miro.medium.com/max/1800/1*5BcRU-GNlLmN4za5iI-lKA.jpeg "Deforestation in Central Kalimantan")
-###### Image [Source](https://www.greenpeace.org/international/story/6803/will-europe-lead-the-way-towards-zero-deforestation/){:target="_blank"}
+![A needle-felted landscape seen from above, split by a sharp line: on the left a dense green forest with a river and birds; on the right bare brown earth with rows of tree stumps and tyre tracks. A white cow walks away across the cleared land, looking back.](/images/blog_images/me-before-mother-felt.jpg){:width="1200" height="800"}
+
+Illustration made with Google Gemini, after a Greenpeace photograph of deforestation in Central Kalimantan ([original](https://www.greenpeace.org/international/story/6803/will-europe-lead-the-way-towards-zero-deforestation/){:target="_blank"}).
+{:.caption}
 There is a constant tussle between Purushartha (human pursuit) and Prakriti (nature), Wilderness and Domestication, and Exploitation and Sustainable Use. It seems that we are embodied in this vicious cycle of material gain and recognition at the expense of our mother nature, leaving behind emotional and intellectual growth.
 
 > *“This is what happens when human society becomes so focussed on itself that it loses touch with rest of the nature, when culture expands at the cost of everything else, when the need of culture override the needs of nature. Eventually something will snap, nature will strike back.”* — [7 Secrets of Vishnu](https://www.amazon.in/7-Secrets-Vishnu-Devdutt-Pattanaik/dp/9386224054/){:target="_blank"} Chapter 2.2

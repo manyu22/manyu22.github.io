@@ -5,9 +5,13 @@ tags: [society, fastpacelife, humanconnection]
 share: true
 title: काट रहे दिन
 emoticon: thought_balloon
+icon: /images/icons/kulhad.jpg
 description: Thoughts around life, aspirations, baser instincts and deminishing human connection
 ---
-![A woman sits at a desk, chin on her hand, writing in a notebook against a yellow wall](/images/blog_images/kaat-rhe-din.jpg){:.figure-square width="1000" height="1000"}
+![A needle-felted scene: a woman with a short dark bob sits at a small wooden desk against a mustard-yellow wall, cheek resting on her hand, writing in a notebook beside a clay kulhad. Through the window, autumn leaves drift down and a small train passes in the distance.](/images/blog_images/kaat-rhe-din-felt.jpg){:.figure-square width="880" height="880"}
+
+Illustration made with Google Gemini.
+{:.caption}
 
 {:.hindi-words}
 पतझड़ के पत्ते गिरते जैसे,<br/>

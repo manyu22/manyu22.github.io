@@ -9,7 +9,7 @@ layout: default
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
     <div class="meta">
-      {% if page.emoticon %}<span class="emo">:{{ page.emoticon }}:</span>{% endif %}
+      {% if page.icon %}<img class="icon" src="{{ page.icon | relative_url }}" alt="" width="22" height="22">{% elsif page.emoticon %}<span class="emo">:{{ page.emoticon }}:</span>{% endif %}
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time>
       <span>{{ page.label | default: page.categories | join: ' · ' }}</span>
       <span>{{ minutes }} min read</span>
