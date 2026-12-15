@@ -28,6 +28,10 @@ defaults:
       type: posts
     values:
       layout: post
+  - scope:
+      path: ""
+    values:
+      image: /images/site/thought-log-og.jpg
 
 disqus_shortname:     z2a-dev
 

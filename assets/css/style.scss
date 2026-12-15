@@ -119,6 +119,18 @@ a { color: inherit; }
 img.emoji { width: 1.05em; height: 1.05em; vertical-align: -.16em; }
 
 /* ── Home ─────────────────────────────────────────── */
+.home-banner {
+  position: relative; left: 50%; transform: translateX(-50%);
+  width: unquote("min(1040px, 100vw - 32px)"); margin: 28px 0 0;
+}
+.home-banner img {
+  display: block; width: 100%; height: auto; aspect-ratio: 2000 / 759;
+  object-fit: cover; object-position: 62% 60%; border-radius: 8px; background: var(--tint);
+}
+.home-banner figcaption { margin-top: 6px; text-align: right; font: 11.5px var(--sans); color: var(--muted); }
+.hero.has-banner { padding-top: 36px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home-banner img { filter: brightness(.88); } }
+:root[data-theme="dark"] .home-banner img { filter: brightness(.88); }
 .hero { padding: 56px 0 4px; }
 .hero h1 {
   font: 500 44px/1.08 var(--serif); letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance;
@@ -377,6 +389,9 @@ p.hindi-words { font-size: 22px; line-height: 1.85; margin: 0 0 28px; }
   .site-header { flex-direction: row; align-items: center; }
   .nav-wrap { width: 100%; justify-content: space-between; }
   .hero { padding-top: 36px; }
+  .hero.has-banner { padding-top: 24px; }
+  .home-banner { width: calc(100vw - 24px); margin-top: 18px; }
+  .home-banner img { aspect-ratio: 16 / 10; border-radius: 6px; }
   .hero h1, .page-header h1, .post-header h1 { font-size: 34px; }
   .lede { font-size: 18px; }
   .dek { font-size: 18.5px; }

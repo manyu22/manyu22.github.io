@@ -1,7 +1,13 @@
 ---
 layout: default
 ---
-<section class="hero">
+{% if page.banner %}
+<figure class="home-banner">
+  <img src="{{ page.banner | relative_url }}" alt="{{ page.banner_alt | escape }}" width="2000" height="759" fetchpriority="high">
+  {% if page.banner_caption %}<figcaption>{{ page.banner_caption }}</figcaption>{% endif %}
+</figure>
+{% endif %}
+<section class="hero{% if page.banner %} has-banner{% endif %}">
   <h1>{{ page.heading | default: site.title }}</h1>
   {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
   {% include epigraph.html %}
