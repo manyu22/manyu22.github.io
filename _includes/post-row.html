@@ -1,0 +1,8 @@
+{% assign p = include.post %}{% assign fmt = include.date_format | default: '%b %-d' %}
+<article class="post-row">
+  <time class="date" datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: fmt }}</time>
+  <a class="title" href="{{ p.url | relative_url }}">{% if p.emoticon %}<span class="emo">:{{ p.emoticon }}:</span>{% endif %}{{ p.title }}</a>
+  <span class="cat">{{ p.label | default: p.categories.first }}</span>
+  {% assign d = p.summary | default: p.description %}
+  {% if d %}<p class="desc">{{ d }}</p>{% endif %}
+</article>

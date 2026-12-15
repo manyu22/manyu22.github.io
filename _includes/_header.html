@@ -1,11 +1,12 @@
-<header class="page-header" role="banner">
-  <h1 class="project-name">{{ page.title | default: site.title }}</h1>
-  <h2 class="project-tagline">{{ page.description | default: site.description }}</h2>
-
-  {% if page.show_links %}
+<header class="site-header" role="banner">
+  <a class="brand" href="{{ '/' | relative_url }}">{{ site.owner.name }}</a>
+  <nav class="site-nav" aria-label="Main">
     {% for link in site.links %}
-      <a class="btn" href="{% if link.external %}{{ link.url }}{% else %}{{ site.url }}{{ link.url }}{% endif %}" {% if link.external %}target="_blank"{% endif %}>{{ link.title }}</a>
+      {% assign active = false %}
+      {% if page.url == link.url %}{% assign active = true %}{% endif %}
+      {% if link.url == '/' and page.layout == 'post' %}{% assign active = true %}{% endif %}
+      {% if link.url == '/' and page.url == '/categories/' %}{% assign active = true %}{% endif %}
+      <a href="{% if link.external %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}"{% if active %} aria-current="page"{% endif %}{% if link.external %} target="_blank" rel="noopener"{% endif %}>{{ link.title }}</a>
     {% endfor %}
-  {% endif %}
-
+  </nav>
 </header>

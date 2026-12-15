@@ -1,5 +1,5 @@
 title: Abhimanyu's Thought Log
-description: Welcome to my website
+description: Essays, poems in Hindi, and a few small tools by Abhimanyu Panwar.
 url: https://www.panwar.dev
 
 google_analytics: true
@@ -13,14 +13,21 @@ plugins:
 # Links to include in top navigation
 # For external links add external: true
 links:
-  - title: Home
+  - title: Writing
     url: /
+  - title: Reading
+    url: /read-list/
   - title: About
     url: /about/
-  - title: Readings 
-    url: /read-list/
-  - title: Categories
-    url: /categories/
+
+lang: en
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
 
 disqus_shortname:     z2a-dev
 

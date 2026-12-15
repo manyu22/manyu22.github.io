@@ -1,0 +1,46 @@
+---
+layout: default
+---
+<section class="hero">
+  <h1>{{ page.heading | default: site.title }}</h1>
+  {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+  {% include epigraph.html %}
+</section>
+
+{% assign featured = site.posts | where: "featured", true %}
+{% if featured.size > 0 %}
+<section class="section">
+  <h2 class="label">Featured</h2>
+  {% for p in featured %}
+  <a class="feature" href="{{ p.url | relative_url }}">
+    <span class="feature-art" aria-hidden="true">{% include sil.html size=64 %}</span>
+    <span class="feature-body">
+      <span class="kicker">{{ p.kicker | default: p.label }}</span>
+      <span class="feature-title">{{ p.title }}</span>
+      <span class="feature-desc">{{ p.summary | default: p.description }}</span>
+      <span class="go">Start the journey →</span>
+    </span>
+  </a>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="section-head">
+    <h2 class="label">Writing</h2>
+    <a class="label-link" href="{{ '/categories/' | relative_url }}">By category →</a>
+  </div>
+  {% assign prev_year = '' %}
+  {% for post in site.posts %}
+    {% assign year = post.date | date: '%Y' %}
+    {% if year != prev_year %}
+      {% unless forloop.first %}</div>{% endunless %}
+      <h3 class="year">{{ year }}</h3>
+      <div class="post-list">
+      {% assign prev_year = year %}
+    {% endif %}
+    {% include post-row.html post=post %}
+    {% if forloop.last %}</div>{% endif %}
+  {% endfor %}
+</section>
+{{ content }}

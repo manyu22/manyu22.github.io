@@ -1,5 +1,4 @@
 ---
-layout: default
 comments: true
 categories: [Poetry]
 tags: [society, fastpacelife, humanconnection]
@@ -7,16 +6,8 @@ share: true
 title: काट रहे दिन
 emoticon: thought_balloon
 description: Thoughts around life, aspirations, baser instincts and deminishing human connection
-show_links: true
-
 ---
-:{{page.emoticon}}: {{ page.date | date_to_string }} **{{ page.title }}**
-#### tags: {% for tag in page.tags %} `{{tag}}` {% endfor %}
----
-![]({{ site.url }}/images/blog_images/IMG_0139.PNG){:target="_blank"}
-
-{:.hindi-words}
-# काट रहे दिन
+![A woman sits at a desk, chin on her hand, writing in a notebook against a yellow wall](/images/blog_images/kaat-rhe-din.jpg){:.figure-square width="1000" height="1000"}
 
 {:.hindi-words}
 पतझड़ के पत्ते गिरते जैसे,<br/>
@@ -55,6 +46,3 @@ show_links: true
 लगता है अंत में ही अंत मिलेगा,<br/>
 कामांतक मन, कस्तूरी था कस्तूरी ही रहेगा।
 
----
-
-[back]({{site.url}})

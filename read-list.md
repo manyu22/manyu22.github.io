@@ -1,16 +1,15 @@
 ---
-layout: default
-title: Readings
-description: “You must find time for reading, or surrender yourself to self-chosen ignorance.“ - Confucius
+layout: page
+title: Reading
+quote: You must find time for reading, or surrender yourself to self-chosen ignorance.
+quote_by: Confucius
 permalink: /read-list/
-show_links: true
 ---
 I like to read non-fiction (science, history and biographies). Following are some of my top recommendations.
 
 
-| Book Name      | My Review |
-| :---        |    :----  | 
-| ----------- | ----------- |
+| Book | My review |
+| :--- | :--- |
 | [How Will You Measure Your Life?](https://www.goodreads.com/book/show/13425570-how-will-you-measure-your-life) | [link](https://www.goodreads.com/review/show/4286502626)|
 |  [The Gene: An Intimate History](https://www.goodreads.com/book/show/27276428-the-gene)  | [link](https://www.goodreads.com/review/show/3105752892)        |
 |[The Psychology of Money](https://www.goodreads.com/book/show/41881472-the-psychology-of-money)|[link](https://www.goodreads.com/review/show/3934329465)|

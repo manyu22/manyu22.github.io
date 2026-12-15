@@ -1,17 +1,12 @@
 ---
-layout: default
 comments: true
 categories: [Poetry, Blog]
 tags: [society, environment, inequality, corona]
 share: true
 title: Me before Mother
 emoticon: thought_balloon
+label: Essay · Poetry
 description: Musing around pandemic, nature, greed, mythology, balance, et al.
-show_links: true
-
----
-:{{page.emoticon}}: {{ page.date | date_to_string }} **{{ page.title }}**
-#### tags: {% for tag in page.tags %} `{{tag}}` {% endfor %}
 ---
 As the world fights the corona virus pandemic, our global civilization turns into a closed shop. Our greed and unwarranted needs of the privileged has set us up for this unprecedented outbreak. Alongside it is fueled by our incessant cycle of world economy in which the material growth is the only cardinal rule. There is no global measure of world growth as strong as GDP. We do have Gross National Happiness Index which is reserved only for nations like Bhutan.
 
@@ -30,26 +25,27 @@ We need to act and conduct our societies like Prithu’s rule of law. We should 
 Nature has amazing healing powers as is evident by reports around the globe these days how nature is claiming its spaces back. We are experiencing a unique moment in our lives, where we have opportunity to course correct ourselves or regret our actions in the future.
 
 ---
-#### Following lines are inline with the mood above, how we have put ourselves (me) before nature (mother).
+Following lines are inline with the mood above, how we have put ourselves (me) before nature (mother).
+{:.poem-lead}
 
 {:.hindi-words}
-# माँ से पहले मैं
+## माँ से पहले मैं
 
 {:.hindi-words}
 ठहरी थमी जो साँसे हमारी<br/>
-कुदरत ने एक हुंकार सी ली है |
+कुदरत ने एक <span class="gl" tabindex="0" data-meaning="Roar, grunt">हुंकार</span> सी ली है |
 
 {:.hindi-words}
 उसकी सिसकियाँ जो सुनाई न देती थी<br/>
 आज किलकारियाँ सी सुनाई तोह दी है |
 
 {:.hindi-words}
-ऐ बशर के निगहबाँ नज़र उठा तोह जरा<br/>
-लालच के विसाएल से ऊपर कुदरत के तराने और भी है |
+ऐ <span class="gl" tabindex="0" data-meaning="Mankind">बशर</span> के <span class="gl" tabindex="0" data-meaning="Guard, caretaker">निगहबाँ</span> नज़र उठा तोह जरा<br/>
+लालच के <span class="gl" tabindex="0" data-meaning="Methods">विसाएल</span> से ऊपर कुदरत के तराने और भी है |
 
 {:.hindi-words}
-बन चले हम बुत के बन्दे<br/>
-फितरत में खुदगर्ज़ी का फितूर सा है<br/>
+बन चले हम <span class="gl" tabindex="0" data-meaning="Statue, idol">बुत</span> के बन्दे<br/>
+<span class="gl" tabindex="0" data-meaning="Nature">फितरत</span> में <span class="gl" tabindex="0" data-meaning="Selfishness">खुदगर्ज़ी</span> का <span class="gl" tabindex="0" data-meaning="Madness">फितूर</span> सा है<br/>
 पकड़ वो छुटी डगर, जहाँ ख़ुदा के बन्दों की होड़ सी है |
 
 {:.hindi-words}
@@ -59,25 +55,23 @@ Nature has amazing healing powers as is evident by reports around the globe thes
 
 {:.hindi-words}
 करेंगे बातें हम तुम और कुछ लोग ऐसी ही<br/>
-फिर भी इस्तेहसाल का परचम ही कुदरत के गुलशन में लहराएगा<br/>
+फिर भी <span class="gl" tabindex="0" data-meaning="Exploitation">इस्तेहसाल</span> का <span class="gl" tabindex="0" data-meaning="Flag">परचम</span> ही कुदरत के <span class="gl" tabindex="0" data-meaning="Garden">गुलशन</span> में लहराएगा<br/>
 माँ का ओहदाह मैं से ना ऊंचा हो पायेगा |
 
----
-#### For the uninitiated following are the meaning of the some of the words used in the poetry.
-
-{:.hindi-words}
-हुंकार:  Roar/Grunt<br/>
-बशर:  Mankind<br/>
-निगहबाँ:  Guard/Caretaker<br/>
-विसाएल:  Methods<br/>
-फितरत:  Nature<br/>
-खुदगर्ज़ी:  Selfishness<br/>
-फ़ितूर:  Madness<br/>
-बुत:  Statue/Idol<br/>
-इस्तेहसाल:  Exploitation<br/>
-परचम:  Flag<br/>
-गुलशन:  Garden<br/>
-
----
-
-[back]({{site.url}})
+<section class="glossary" markdown="0">
+  <h2>Word meanings</h2>
+  <p>For the uninitiated, here are the meanings of some of the words used in the poem. Hover over or tap an underlined word to see its meaning in place.</p>
+  <dl>
+    <div><dt>हुंकार</dt><dd>Roar/Grunt</dd></div>
+    <div><dt>बशर</dt><dd>Mankind</dd></div>
+    <div><dt>निगहबाँ</dt><dd>Guard/Caretaker</dd></div>
+    <div><dt>विसाएल</dt><dd>Methods</dd></div>
+    <div><dt>फितरत</dt><dd>Nature</dd></div>
+    <div><dt>खुदगर्ज़ी</dt><dd>Selfishness</dd></div>
+    <div><dt>फ़ितूर</dt><dd>Madness</dd></div>
+    <div><dt>बुत</dt><dd>Statue/Idol</dd></div>
+    <div><dt>इस्तेहसाल</dt><dd>Exploitation</dd></div>
+    <div><dt>परचम</dt><dd>Flag</dd></div>
+    <div><dt>गुलशन</dt><dd>Garden</dd></div>
+  </dl>
+</section>

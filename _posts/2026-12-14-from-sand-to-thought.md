@@ -1,5 +1,4 @@
 ---
-layout: default
 comments: true
 categories: [Blog]
 tags: [interactive, computing, AI, kids, education]
@@ -7,18 +6,31 @@ share: true
 title: From Sand to Thought
 emoticon: hourglass_flowing_sand
 description: We taught sand to think. Here is how, one layer at a time.
-show_links: true
----
-:{{page.emoticon}}: {{ page.date | date_to_string }} **{{ page.title }}**
-#### tags: {% for tag in page.tags %} `{{tag}}` {% endfor %}
+label: Interactive
+kicker: Interactive · 14 chapters
+featured: true
+summary: How we turned a grain of sand into a machine that thinks. Made for curious kids and teens.
 ---
 Pick up a handful of sand at the beach. Inside every grain is silicon, the same element inside the phone in your pocket and the computers running today's AI models. Somewhere between that grain and a machine that can write a story, there are about a dozen big ideas, each built on top of the one before.
 
 I wanted a way to show that journey to a child, so that it feels like one connected story and not a pile of magic. So I built an interactive one.
 
-## [▶ Start the journey](/sand-to-thought/)
+<div class="launch">
+  <div class="launch-inner">
+    <div>{% include sil.html size=112 %}</div>
+    <div>
+      <h2>Meet Sil</h2>
+      <p>A grain of sand who becomes a thinking machine over 14 chapters. Choose how deep to go.</p>
+      <div class="launch-btns">
+        <a class="btn primary" href="/sand-to-thought/#explorer/1">Explorer · ages 6–8</a>
+        <a class="btn" href="/sand-to-thought/#deep/1">Deep Dive · high school</a>
+      </div>
+    </div>
+  </div>
+  <div class="launch-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
 
-Meet **Sil**, a grain of sand who becomes a thinking machine over 14 chapters:
+## The chapters
 
 1. **Sand**: pull the oxygen out of quartz to get silicon
 2. **Crystal**: grow a perfect silicon crystal and slice it into wafers
@@ -34,6 +46,7 @@ Meet **Sil**, a grain of sand who becomes a thinking machine over 14 chapters:
 12. **Learning**: a neural network training live in your browser
 13. **Language**: guessing the next word, and how attention works
 14. **Thought**: back to the grain of sand
+{:.chapters}
 
 There are two ways to take the trip:
 

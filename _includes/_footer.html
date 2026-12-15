@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <span>© {{ site.time | date: '%Y' }} {{ site.owner.name }}</span>
+  <nav aria-label="Elsewhere">
+    {% if site.owner.linkedin %}<a href="https://linkedin.com/in/{{ site.owner.linkedin }}" rel="noopener" target="_blank">LinkedIn</a>{% endif %}
+    {% if site.owner.instagram %}<a href="https://instagram.com/{{ site.owner.instagram }}" rel="noopener" target="_blank">Instagram</a>{% endif %}
+    {% if site.owner.medium %}<a href="https://medium.com/@{{ site.owner.medium }}" rel="noopener" target="_blank">Medium</a>{% endif %}
+    {% if site.owner.github %}<a href="https://github.com/{{ site.owner.github }}" rel="noopener" target="_blank">GitHub</a>{% endif %}
+    {% if site.owner.twitter %}<a href="https://twitter.com/{{ site.owner.twitter }}" rel="noopener" target="_blank">Twitter</a>{% endif %}
+    {% if site.owner.email %}<a href="mailto:{{ site.owner.email }}">Email</a>{% endif %}
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </nav>
+</footer>
