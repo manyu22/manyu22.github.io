@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>From Sand to Thought</title>
+  <meta name="description" content="An interactive journey from a grain of sand to a thinking machine, for curious kids and teens.">
+  <meta property="og:title" content="From Sand to Thought">
+  <meta property="og:description" content="How did we turn sand into machines that think? An interactive story in 14 chapters.">
+  <meta name="theme-color" content="#f6f4ef">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="intro" class="intro">
+    <div class="intro-inner">
+      <div id="intro-sil" class="sil big"></div>
+      <p class="kicker">An interactive story in 14 chapters</p>
+      <h1>From Sand to Thought</h1>
+      <p class="lede">Hi! I'm <b>Sil</b>, a grain of sand. Come with me to see how people turned sand like me into machines that can think.</p>
+      <div class="choose">
+        <a class="choice" href="#explorer/1" data-mode="explorer">
+          <span class="choice-title">Explorer</span>
+          <span class="choice-sub">Ages 6–8. Stories, taps and lights. Great with a grown-up.</span>
+          <span class="choice-go">Start exploring →</span>
+        </a>
+        <a class="choice" href="#deep/1" data-mode="deep">
+          <span class="choice-title">Deep Dive</span>
+          <span class="choice-sub">High school. Real physics, logic, math and machine learning.</span>
+          <span class="choice-go">Start the deep dive →</span>
+        </a>
+      </div>
+      <p class="hint">Works best on a tablet or laptop · use ← → keys to move between chapters</p>
+      <a class="back" href="/">← back to panwar.dev</a>
+    </div>
+  </section>
+
+  <div id="app" class="app" hidden>
+    <header class="top">
+      <button id="home" class="brand" type="button" title="Back to the start">Sand → Thought</button>
+      <span id="chapter-label" class="chapter-label"></span>
+      <div class="top-right">
+        <div id="mode-slot"></div>
+        <button id="fs" class="icon-btn" type="button" aria-label="Toggle full screen" title="Full screen">⛶</button>
+      </div>
+    </header>
+    <main class="scene">
+      <article id="story" class="story"></article>
+      <section id="stage" class="stage" aria-label="Interactive scene"></section>
+    </main>
+    <nav class="nav" aria-label="Chapters">
+      <button id="prev" class="btn" type="button">← Back</button>
+      <div id="dots" class="dots"></div>
+      <button id="next" class="btn primary" type="button">Next →</button>
+    </nav>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="ch-crystal3d.js"></script>
+  <script src="ch-matter.js"></script>
+  <script src="ch-logic.js"></script>
+  <script src="ch-scale.js"></script>
+  <script src="ch-mind.js"></script>
+  <script>STT.start();</script>
+</body>
+</html>
