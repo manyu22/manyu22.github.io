@@ -1,0 +1,4 @@
+.dev-data.json
+__pycache__/
+.aws-sam/
+samconfig.toml

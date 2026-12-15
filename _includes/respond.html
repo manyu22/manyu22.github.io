@@ -1,0 +1,64 @@
+{% assign share_url = page.url | absolute_url %}
+<section class="respond" id="respond" aria-label="Responses"
+  data-api="{{ site.comments_api }}" data-post="{{ page.url }}"
+  data-title="{{ page.title | escape }}" data-url="{{ share_url }}">
+
+  <div class="respond-row">
+    <div class="reactions" hidden>
+      <p class="label" id="react-label">Did this resonate?</p>
+      <div class="react-btns" role="group" aria-labelledby="react-label">
+        <button type="button" class="react" data-emoji="heart" aria-pressed="false"><span aria-hidden="true">❤️</span><span class="react-name">Loved it</span><span class="n">0</span></button>
+        <button type="button" class="react" data-emoji="thanks" aria-pressed="false"><span aria-hidden="true">🙏</span><span class="react-name">Thank you</span><span class="n">0</span></button>
+        <button type="button" class="react" data-emoji="think" aria-pressed="false"><span aria-hidden="true">💭</span><span class="react-name">Made me think</span><span class="n">0</span></button>
+        <button type="button" class="react" data-emoji="idea" aria-pressed="false"><span aria-hidden="true">💡</span><span class="react-name">Learned something</span><span class="n">0</span></button>
+      </div>
+    </div>
+
+    <div class="share">
+      <p class="label">Share</p>
+      <div class="share-links">
+        <button type="button" class="share-native" hidden>Share…</button>
+        <a href="https://wa.me/?text={{ page.title | append: ' ' | append: share_url | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://x.com/intent/tweet?text={{ page.title | url_encode }}&amp;url={{ share_url | url_encode }}" target="_blank" rel="noopener">X</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | url_encode }}" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url | url_encode }}" target="_blank" rel="noopener">LinkedIn</a>
+        <button type="button" class="copy-link">Copy link</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="comments" id="comments" hidden>
+    <h2 class="comments-title">Comments <span class="count"></span></h2>
+    <ol class="comment-list" aria-live="polite"></ol>
+    <p class="comments-empty" hidden>No comments yet. Be the first to share a thought.</p>
+
+    <form class="comment-form" novalidate>
+      <h3>Leave a comment</h3>
+      <div class="field">
+        <label for="c-name">Name</label>
+        <input id="c-name" name="name" type="text" maxlength="60" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="c-body">Comment</label>
+        <textarea id="c-body" name="body" rows="5" maxlength="2000" required></textarea>
+      </div>
+      <div class="field">
+        <label for="c-email">Email <span class="opt">optional, never shown</span></label>
+        <input id="c-email" name="email" type="email" maxlength="120" autocomplete="email">
+        <p class="hint">Only if you’d like a personal reply.</p>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="c-website">Leave this empty</label>
+        <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="form-foot">
+        <button type="submit" class="submit">Post comment</button>
+        <p class="note">Comments appear once approved, usually within a day.</p>
+      </div>
+      <p class="form-msg" role="status" hidden></p>
+    </form>
+  </div>
+
+  <p class="respond-offline" hidden>Reactions and comments aren’t available right now. You can still share this post.</p>
+</section>
+<script src="{{ '/assets/js/respond.js' | relative_url }}" defer></script>

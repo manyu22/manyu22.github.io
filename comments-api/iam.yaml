@@ -1,0 +1,211 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Least-privilege access for panwar.dev responses. Deployed once by an admin.
+  - panwar-responses-deployer (IAM user, CLI only): can deploy ONLY the panwar-responses
+    stack, and only through the CloudFormation execution role below; can operate the
+    API (re-enable after the breaker trips, read logs, import comments). Nothing else.
+  - panwar-responses-cfn-exec (role for CloudFormation): can manage only resources named
+    panwar-responses*, and any role it creates must carry the boundary below.
+  - panwar-responses-boundary: the most a function role can ever do (its table, its logs,
+    send email, switch the API off).
+
+Parameters:
+  OwnerEmail:
+    Type: String
+    Default: aesthetemanyu@gmail.com
+  SamBucket:
+    Type: String
+    Default: aws-sam-cli-managed-default-samclisourcebucket-obvia3ac9bog
+
+Resources:
+  Boundary:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: panwar-responses-boundary
+      Description: Upper limit for roles created by the panwar-responses stack.
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: OwnLogs
+            Effect: Allow
+            Action: [logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents]
+            Resource: !Sub arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/panwar-responses*
+          - Sid: OwnTable
+            Effect: Allow
+            Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:UpdateItem, dynamodb:DeleteItem, dynamodb:Query,
+                     dynamodb:Scan, dynamodb:BatchGetItem, dynamodb:BatchWriteItem, dynamodb:ConditionCheckItem, dynamodb:DescribeTable]
+            Resource: !Sub arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/panwar-responses
+          - Sid: NotifyOwner
+            Effect: Allow
+            Action: ses:SendEmail
+            Resource: "*"
+          - Sid: CircuitBreaker
+            Effect: Allow
+            Action: lambda:PutFunctionConcurrency
+            Resource: !Sub arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:panwar-responses
+
+  CfnExecRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: panwar-responses-cfn-exec
+      Description: Used by CloudFormation to deploy the panwar-responses stack.
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: cloudformation.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: manage-panwar-responses
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: SamTransform
+                Effect: Allow
+                Action: cloudformation:CreateChangeSet
+                Resource: !Sub arn:aws:cloudformation:${AWS::Region}:aws:transform/Serverless-2016-10-31
+              - Sid: Functions
+                Effect: Allow
+                Action: lambda:*
+                Resource:
+                  - !Sub arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:panwar-responses
+                  - !Sub arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:panwar-responses-*
+              - Sid: Table
+                Effect: Allow
+                Action: dynamodb:*
+                Resource: !Sub arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/panwar-responses
+              - Sid: Logs
+                Effect: Allow
+                Action: [logs:CreateLogGroup, logs:DeleteLogGroup, logs:PutRetentionPolicy, logs:DeleteRetentionPolicy,
+                         logs:TagResource, logs:UntagResource, logs:TagLogGroup, logs:ListTagsForResource, logs:ListTagsLogGroup]
+                Resource: !Sub arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/panwar-responses*
+              - Sid: LogsDescribe
+                Effect: Allow
+                Action: logs:DescribeLogGroups
+                Resource: "*"
+              - Sid: Topic
+                Effect: Allow
+                Action: [sns:CreateTopic, sns:DeleteTopic, sns:GetTopicAttributes, sns:SetTopicAttributes, sns:Subscribe,
+                         sns:Unsubscribe, sns:GetSubscriptionAttributes, sns:SetSubscriptionAttributes,
+                         sns:ListSubscriptionsByTopic, sns:TagResource, sns:UntagResource, sns:ListTagsForResource]
+                Resource:
+                  - !Sub arn:aws:sns:${AWS::Region}:${AWS::AccountId}:panwar-responses-*
+              - Sid: Alarms
+                Effect: Allow
+                Action: [cloudwatch:PutMetricAlarm, cloudwatch:DeleteAlarms, cloudwatch:TagResource, cloudwatch:UntagResource, cloudwatch:ListTagsForResource]
+                Resource: !Sub arn:aws:cloudwatch:${AWS::Region}:${AWS::AccountId}:alarm:panwar-responses-*
+              - Sid: AlarmsDescribe
+                Effect: Allow
+                Action: cloudwatch:DescribeAlarms
+                Resource: "*"
+              - Sid: EmailIdentity
+                Effect: Allow
+                Action: [ses:CreateEmailIdentity, ses:DeleteEmailIdentity, ses:GetEmailIdentity, ses:TagResource, ses:UntagResource]
+                Resource: !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/${OwnerEmail}
+              - Sid: CodeFromSamBucket
+                Effect: Allow
+                Action: [s3:GetObject, s3:GetObjectVersion]
+                Resource: !Sub arn:aws:s3:::${SamBucket}/panwar-responses/*
+              - Sid: FunctionRolesMustHaveBoundary
+                Effect: Allow
+                Action: [iam:CreateRole, iam:PutRolePermissionsBoundary, iam:AttachRolePolicy, iam:DetachRolePolicy,
+                         iam:PutRolePolicy, iam:DeleteRolePolicy]
+                Resource: !Sub arn:aws:iam::${AWS::AccountId}:role/panwar-responses-*
+                Condition:
+                  StringEquals: { "iam:PermissionsBoundary": !Ref Boundary }
+              - Sid: FunctionRolesManage
+                Effect: Allow
+                Action: [iam:GetRole, iam:DeleteRole, iam:GetRolePolicy, iam:ListRolePolicies, iam:ListAttachedRolePolicies,
+                         iam:TagRole, iam:UntagRole, iam:UpdateAssumeRolePolicy, iam:UpdateRole, iam:UpdateRoleDescription]
+                Resource: !Sub arn:aws:iam::${AWS::AccountId}:role/panwar-responses-*
+              - Sid: FunctionRolesPass
+                Effect: Allow
+                Action: iam:PassRole
+                Resource: !Sub arn:aws:iam::${AWS::AccountId}:role/panwar-responses-*
+                Condition:
+                  StringEquals: { "iam:PassedToService": lambda.amazonaws.com }
+              - Sid: NeverRemoveBoundary
+                Effect: Deny
+                Action: iam:DeleteRolePermissionsBoundary
+                Resource: "*"
+
+  Deployer:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: panwar-responses-deployer
+      ManagedPolicyArns: [!Ref DeployerPolicy]
+
+  DeployerPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: panwar-responses-deployer
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DeployOnlyThroughExecRole
+            Effect: Allow
+            Action: [cloudformation:CreateChangeSet]
+            Resource:
+              - !Sub arn:aws:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/panwar-responses/*
+              - !Sub arn:aws:cloudformation:${AWS::Region}:aws:transform/Serverless-2016-10-31
+            Condition:
+              StringEquals: { "cloudformation:RoleArn": !GetAtt CfnExecRole.Arn }
+          - Sid: StackReadAndExecute
+            Effect: Allow
+            Action: [cloudformation:ExecuteChangeSet, cloudformation:DescribeChangeSet, cloudformation:DeleteChangeSet,
+                     cloudformation:ListChangeSets, cloudformation:DescribeStacks, cloudformation:DescribeStackEvents,
+                     cloudformation:DescribeStackResource, cloudformation:DescribeStackResources,
+                     cloudformation:ListStackResources, cloudformation:GetTemplate, cloudformation:CancelUpdateStack]
+            Resource: !Sub arn:aws:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/panwar-responses/*
+          - Sid: FindSamBucket
+            Effect: Allow
+            Action: cloudformation:DescribeStacks
+            Resource: !Sub arn:aws:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/aws-sam-cli-managed-default/*
+          - Sid: TemplateChecks
+            Effect: Allow
+            Action: [cloudformation:ValidateTemplate, cloudformation:GetTemplateSummary]
+            Resource: "*"
+          - Sid: PassExecRole
+            Effect: Allow
+            Action: iam:PassRole
+            Resource: !GetAtt CfnExecRole.Arn
+            Condition:
+              StringEquals: { "iam:PassedToService": cloudformation.amazonaws.com }
+          - Sid: UploadCode
+            Effect: Allow
+            Action: [s3:PutObject, s3:GetObject]
+            Resource: !Sub arn:aws:s3:::${SamBucket}/panwar-responses/*
+          - Sid: ListCodePrefix
+            Effect: Allow
+            Action: s3:ListBucket
+            Resource: !Sub arn:aws:s3:::${SamBucket}
+            Condition:
+              StringLike: { "s3:prefix": ["panwar-responses/*"] }
+          - Sid: OperateApi
+            Effect: Allow
+            Action: [lambda:GetFunction, lambda:GetFunctionConfiguration, lambda:GetFunctionConcurrency,
+                     lambda:PutFunctionConcurrency, lambda:DeleteFunctionConcurrency, lambda:GetFunctionUrlConfig,
+                     lambda:InvokeFunction]
+            Resource:
+              - !Sub arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:panwar-responses
+              - !Sub arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:panwar-responses-*
+          - Sid: ReadLogs
+            Effect: Allow
+            Action: [logs:FilterLogEvents, logs:GetLogEvents, logs:DescribeLogStreams]
+            Resource: !Sub arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/panwar-responses*
+          - Sid: ManageComments
+            Effect: Allow
+            Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:UpdateItem, dynamodb:DeleteItem, dynamodb:Query, dynamodb:DescribeTable]
+            Resource: !Sub arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/panwar-responses
+          - Sid: Watch
+            Effect: Allow
+            Action: [cloudwatch:DescribeAlarms, cloudwatch:GetMetricData, cloudwatch:GetMetricStatistics]
+            Resource: "*"
+
+Outputs:
+  ExecRoleArn:
+    Value: !GetAtt CfnExecRole.Arn
+  BoundaryArn:
+    Value: !Ref Boundary
+  User:
+    Value: !Ref Deployer

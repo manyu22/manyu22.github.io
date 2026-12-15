@@ -31,6 +31,20 @@ defaults:
 
 disqus_shortname:     z2a-dev
 
+# Reactions + comments API (comments-api/). Empty = share links only.
+comments_api: "https://pr4dvuexp26kwgizr2ny5dd4xe0oxumi.lambda-url.ap-south-1.on.aws"
+
+exclude:
+  - comments-api
+  - _config.local.yml
+  - Gemfile
+  - Gemfile.lock
+  - jekyll-theme-cayman.gemspec
+  - script
+  - docs
+  - README.md
+  - LICENSE
+
 # Owner/author information
 owner:
   name: Abhimanyu Panwar

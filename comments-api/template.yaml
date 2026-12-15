@@ -1,0 +1,169 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  panwar.dev responses (emoji reactions + moderated comments), built to stay
+  inside the AWS free tier even under a flood of requests.
+
+Globals:
+  Function:
+    PermissionsBoundary: !Sub arn:aws:iam::${AWS::AccountId}:policy/panwar-responses-boundary
+
+Parameters:
+  OwnerEmail:
+    Type: String
+    Description: Where new-comment and circuit-breaker emails go. SES sends a one-time verification link.
+  Secret:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    Description: Random string used to sign moderation links and hash visitor IDs (openssl rand -hex 32).
+  AllowedOrigins:
+    Type: String
+    Default: https://www.panwar.dev,https://panwar.dev
+  PerMinuteLimit:
+    Type: Number
+    Default: 300
+    Description: Requests in one minute that trip the circuit breaker.
+  PerDayLimit:
+    Type: Number
+    Default: 20000
+    Description: Requests in one day that trip the circuit breaker (free tier is 1M a month).
+
+Resources:
+  # ── Storage: fixed, free-tier capacity. A flood is throttled, never billed. ──
+  ResponsesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: panwar-responses
+      BillingMode: PROVISIONED
+      ProvisionedThroughput: { ReadCapacityUnits: 10, WriteCapacityUnits: 5 }
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      TimeToLiveSpecification: { AttributeName: ttl, Enabled: true }
+
+  # ── API ──
+  ResponsesLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/panwar-responses
+      RetentionInDays: 7
+
+  ResponsesFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: ResponsesLogs
+    Properties:
+      FunctionName: panwar-responses
+      Runtime: python3.12
+      Architectures: [arm64]
+      Handler: app.handler
+      CodeUri: lambda/
+      MemorySize: 256
+      Timeout: 6
+      LoggingConfig:
+        LogFormat: JSON
+        LogGroup: /aws/lambda/panwar-responses
+        ApplicationLogLevel: WARN
+        SystemLogLevel: WARN
+      Environment:
+        Variables:
+          TABLE: !Ref ResponsesTable
+          OWNER_EMAIL: !Ref OwnerEmail
+          FROM_EMAIL: !Ref OwnerEmail
+          SECRET: !Ref Secret
+          ALLOWED_ORIGINS: !Ref AllowedOrigins
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref ResponsesTable }
+        - Statement:
+            - Effect: Allow
+              Action: ses:SendEmail
+              Resource: "*"
+      FunctionUrlConfig:
+        AuthType: NONE
+
+  OwnerIdentity:
+    Type: AWS::SES::EmailIdentity
+    Properties:
+      EmailIdentity: !Ref OwnerEmail
+
+  # ── Circuit breaker: too many requests → switch the API off (throttled calls are free) ──
+  BreakerTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: panwar-responses-breaker
+      Subscription:
+        - { Protocol: email, Endpoint: !Ref OwnerEmail }
+
+  BreakerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: panwar-responses-breaker
+      Runtime: python3.12
+      Architectures: [arm64]
+      Handler: index.handler
+      MemorySize: 128
+      Timeout: 10
+      InlineCode: |
+        import os, boto3
+        def handler(event, context):
+            boto3.client("lambda").put_function_concurrency(
+                FunctionName=os.environ["TARGET"], ReservedConcurrentExecutions=0)
+            print("Responses API switched off by the circuit breaker")
+      Environment:
+        Variables:
+          TARGET: panwar-responses
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: lambda:PutFunctionConcurrency
+              Resource: !GetAtt ResponsesFunction.Arn
+      Events:
+        Alarm:
+          Type: SNS
+          Properties:
+            Topic: !Ref BreakerTopic
+
+  PerMinuteAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: panwar-responses-flood-per-minute
+      AlarmDescription: Responses API got a burst of requests; the breaker switched it off.
+      Namespace: AWS/Lambda
+      MetricName: Invocations
+      Dimensions: [{ Name: FunctionName, Value: !Ref ResponsesFunction }]
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: !Ref PerMinuteLimit
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref BreakerTopic]
+
+  PerDayAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: panwar-responses-flood-per-day
+      AlarmDescription: Responses API passed its daily request budget; the breaker switched it off.
+      Namespace: AWS/Lambda
+      MetricName: Invocations
+      Dimensions: [{ Name: FunctionName, Value: !Ref ResponsesFunction }]
+      Statistic: Sum
+      Period: 86400
+      EvaluationPeriods: 1
+      Threshold: !Ref PerDayLimit
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref BreakerTopic]
+
+Outputs:
+  ApiUrl:
+    Description: Put this in _config.yml as comments_api (without the trailing slash)
+    Value: !GetAtt ResponsesFunctionUrl.FunctionUrl
+  TableName:
+    Value: !Ref ResponsesTable
+  ReEnable:
+    Description: Run after the breaker trips, once things are calm
+    Value: aws lambda delete-function-concurrency --function-name panwar-responses --profile panwar
