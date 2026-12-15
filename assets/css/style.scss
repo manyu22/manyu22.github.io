@@ -249,6 +249,12 @@ img.icon { display: inline-block; object-fit: cover; background: var(--tint); }
 .prose td a { text-decoration: none; }
 .prose td a:hover { text-decoration: underline; }
 
+.prose .update-note {
+  margin: 30px 0 34px; padding: 14px 18px; border-radius: 6px; background: var(--tint);
+  border-left: 3px solid var(--sand); font: 15px/1.6 var(--sans); color: var(--soft);
+}
+.prose .update-note strong { color: var(--ink); font-weight: 600; }
+
 /* ── Poetry ───────────────────────────────────────── */
 .hindi-words { font-family: var(--hindi); text-align: center; text-wrap: balance; }
 p.hindi-words { font-size: 22px; line-height: 1.85; margin: 0 0 28px; }
