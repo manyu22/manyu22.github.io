@@ -20,10 +20,11 @@
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --measure: 680px;
+  --toggle-sun: none;
+  --toggle-moon: inline;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+@mixin dark-tokens {
     --bg: #141413;
     --surface: #1b1a18;
     --tint: #1d1c1a;
@@ -35,8 +36,13 @@
     --sand: #cfae74;
     --code-bg: #22211e;
     color-scheme: dark;
-  }
+  --toggle-sun: inline;
+  --toggle-moon: none;
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include dark-tokens; }
+}
+:root[data-theme="dark"] { @include dark-tokens; }
 
 /* ── Base ─────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
@@ -78,6 +84,16 @@ a { color: inherit; }
 .site-nav { display: flex; gap: 22px; font: 14.5px var(--sans); }
 .site-nav a { color: var(--muted); text-decoration: none; padding: 4px 0; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); }
+.nav-wrap { display: flex; align-items: center; gap: 18px; }
+.theme-toggle {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; margin: -6px -8px -6px 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer;
+  transition: color .2s, background-color .2s;
+}
+.theme-toggle:hover { color: var(--ink); background: var(--tint); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .i-sun { display: var(--toggle-sun); }
+.theme-toggle .i-moon { display: var(--toggle-moon); }
 
 .site-footer {
   margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line);
@@ -285,6 +301,8 @@ p.hindi-words { font-size: 22px; line-height: 1.85; margin: 0 0 28px; }
   .shell { padding-left: unquote("max(18px, env(safe-area-inset-left))"); padding-right: unquote("max(18px, env(safe-area-inset-right))"); }
   .site-header { flex-direction: column; align-items: flex-start; }
   .site-nav { gap: 18px; }
+  .site-header { flex-direction: row; align-items: center; }
+  .nav-wrap { width: 100%; justify-content: space-between; }
   .hero { padding-top: 36px; }
   .hero h1, .page-header h1, .post-header h1 { font-size: 34px; }
   .lede { font-size: 18px; }

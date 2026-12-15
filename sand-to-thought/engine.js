@@ -43,6 +43,7 @@
   })();
   const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
   const reducedMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isDark = () => { const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : darkMQ.matches; };
 
   /* ── Sil, our narrator ────────────────────────────── */
   function silSVG(form) {
@@ -140,7 +141,7 @@
 
   function makeApi(stage) {
     const api = {
-      mode, deep: mode === 'deep', young: mode === 'explorer', isDark: darkMQ.matches, reduced: reducedMQ.matches,
+      mode, deep: mode === 'deep', young: mode === 'explorer', isDark: isDark(), reduced: reducedMQ.matches,
       h: el, s: sv, cssVar, rgb, btn, toggle, seg, slider, holdButton, silSVG,
       webgl, three: loadThree,
       /* true until this chapter is torn down: async work checks it before touching the stage */
@@ -291,7 +292,13 @@
       if (e.key === 'ArrowLeft' && index > 0) go(index - 1, mode);
     });
 
-    darkMQ.addEventListener('change', () => { if (mode) render(); });
+    darkMQ.addEventListener('change', () => { if (mode && !document.documentElement.hasAttribute('data-theme')) render(); });
+    window.addEventListener('storage', e => {
+      if (e.key !== 'theme') return;
+      if (e.newValue === 'light' || e.newValue === 'dark') document.documentElement.setAttribute('data-theme', e.newValue);
+      else document.documentElement.removeAttribute('data-theme');
+      if (mode) render();
+    });
     window.addEventListener('hashchange', route);
     route();
   }

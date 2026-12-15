@@ -3,10 +3,11 @@
   <head>
     {% if site.google_analytics %}{% include _analytics.html %}{% endif %}
     <meta charset="UTF-8">
+    <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% seo %}
-    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" data-light="#f7f6f2">
+    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" data-dark="#141413">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Tiro+Devanagari+Hindi&display=swap">
@@ -23,5 +24,31 @@
       </main>
       {% include _footer.html %}
     </div>
+    <script>
+    (function () {
+      var root = document.documentElement, btn = document.querySelector('.theme-toggle');
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      function current() { return root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
+      function sync() {
+        var c = current(), next = c === 'dark' ? 'light' : 'dark';
+        var forced = root.getAttribute('data-theme');
+        for (var i = 0; i < metas.length; i++) metas[i].content = forced ? (forced === 'dark' ? '#141413' : '#f7f6f2') : (metas[i].dataset.dark || metas[i].dataset.light);
+        if (btn) { btn.setAttribute('aria-label', 'Switch to ' + next + ' theme'); btn.title = 'Switch to ' + next + ' theme'; }
+      }
+      if (btn) btn.addEventListener('click', function () {
+        var next = current() === 'dark' ? 'light' : 'dark';
+        var system = mq.matches ? 'dark' : 'light';
+        try {
+          if (next === system) { root.removeAttribute('data-theme'); localStorage.removeItem('theme'); }
+          else { root.setAttribute('data-theme', next); localStorage.setItem('theme', next); }
+        } catch (e) { root.setAttribute('data-theme', next); }
+        sync();
+        if (window.DISQUS && document.getElementById('disqus_thread')) { try { window.DISQUS.reset({ reload: true }); } catch (e) {} }
+      });
+      if (mq.addEventListener) mq.addEventListener('change', sync);
+      sync();
+    })();
+    </script>
   </body>
 </html>
