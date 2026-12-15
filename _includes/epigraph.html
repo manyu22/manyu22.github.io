@@ -1,6 +1,6 @@
 {% if page.quote %}
 <blockquote class="epigraph">
-  <p>{{ page.quote }}</p>
+  <p>{{ page.quote | strip | newline_to_br }}</p>
   {% if page.quote_by %}<cite>{{ page.quote_by }}</cite>{% endif %}
 </blockquote>
 {% endif %}

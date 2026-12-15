@@ -13,7 +13,7 @@ layout: default
   <h2 class="label">Featured</h2>
   {% for p in featured %}
   <a class="feature" href="{{ p.url | relative_url }}">
-    <span class="feature-art" aria-hidden="true">{% include sil.html size=64 %}</span>
+    <span class="feature-art{% if p.thumb %} has-img{% endif %}" aria-hidden="true">{% if p.thumb %}<img src="{{ p.thumb | relative_url }}" alt="" width="96" height="96" loading="lazy">{% else %}{% include sil.html size=64 %}{% endif %}</span>
     <span class="feature-body">
       <span class="kicker">{{ p.kicker | default: p.label }}</span>
       <span class="feature-title">{{ p.title }}</span>

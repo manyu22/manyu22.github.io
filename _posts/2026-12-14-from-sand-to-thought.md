@@ -9,6 +9,17 @@ description: We taught sand to think. Here is how, one layer at a time.
 label: Interactive
 kicker: Interactive · 14 chapters
 featured: true
+hero: /images/blog_images/sand-to-thought.jpg
+hero_alt: A felted wool grain of sand with a smiling face sits on a woolly beach. Behind it, a path of felt stepping stones climbs a hill, a silver crystal, a patterned wafer disc and a tiny chip with thread wires, up to a soft golden cloud of wool shaped like a thought.
+hero_caption: Sil’s journey, in felt. Illustration made with Google Gemini.
+thumb: /images/blog_images/sand-to-thought-thumb.jpg
+image: /images/blog_images/sand-to-thought-og.jpg
+quote: |
+  To see a World in a Grain of Sand
+  And a Heaven in a Wild Flower,
+  Hold Infinity in the palm of your hand
+  And Eternity in an hour.
+quote_by: William Blake, Auguries of Innocence
 summary: How we turned a grain of sand into a machine that thinks. Made for curious kids and teens.
 ---
 Pick up a handful of sand at the beach. Inside every grain is silicon, the same element inside the phone in your pocket and the computers running today's AI models. Somewhere between that grain and a machine that can write a story, there are about a dozen big ideas, each built on top of the one before.

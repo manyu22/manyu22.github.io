@@ -19,6 +19,13 @@ layout: default
     {% endif %}
   </header>
 
+  {% if page.hero %}
+  <figure class="post-hero">
+    <img src="{{ page.hero | relative_url }}" alt="{{ page.hero_alt | escape }}" width="{{ page.hero_width | default: 1360 }}" height="{{ page.hero_height | default: 765 }}" fetchpriority="high">
+    {% if page.hero_caption %}<figcaption>{{ page.hero_caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+
   {% include epigraph.html %}
 
   <div class="prose">
