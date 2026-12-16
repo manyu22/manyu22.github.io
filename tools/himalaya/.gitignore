@@ -1,0 +1,6 @@
+.venv/
+.cache/
+__pycache__/
+out/*.npz
+out/*.ppm
+out/*.png

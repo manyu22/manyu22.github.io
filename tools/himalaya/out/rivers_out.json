@@ -1,0 +1,56 @@
+{
+ "total_m3s": 61328,
+ "total_km3_per_year": 1935,
+ "by_river": [
+  {
+   "river": "Ganges–Brahmaputra–Meghna",
+   "m3s": 27125,
+   "share": 0.4423
+  },
+  {
+   "river": "Irrawaddy",
+   "m3s": 11348,
+   "share": 0.185
+  },
+  {
+   "river": "Yangtze",
+   "m3s": 6607,
+   "share": 0.1077
+  },
+  {
+   "river": "Indus",
+   "m3s": 6000,
+   "share": 0.0978
+  },
+  {
+   "river": "Salween",
+   "m3s": 3550,
+   "share": 0.0579
+  },
+  {
+   "river": "Mekong",
+   "m3s": 2748,
+   "share": 0.0448
+  },
+  {
+   "river": "Amu Darya",
+   "m3s": 2114,
+   "share": 0.0345
+  },
+  {
+   "river": "Other rivers",
+   "m3s": 1052,
+   "share": 0.0172
+  },
+  {
+   "river": "Yellow River",
+   "m3s": 774,
+   "share": 0.0126
+  },
+  {
+   "river": "Tarim",
+   "m3s": 10,
+   "share": 0.0002
+  }
+ ]
+}

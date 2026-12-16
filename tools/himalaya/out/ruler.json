@@ -1,0 +1,68 @@
+[
+ {
+  "place": "Everest & Khumbu",
+  "tile": "N27_00_E086",
+  "map_km2": 10967,
+  "surface90_km2": 12679,
+  "surface30_km2": 13067,
+  "extra90_pct": 15.6,
+  "extra30_pct": 19.1,
+  "max_m": 8726,
+  "min_m": 188
+ },
+ {
+  "place": "K2 & Baltoro",
+  "tile": "N35_00_E076",
+  "map_km2": 10066,
+  "surface90_km2": 12427,
+  "surface30_km2": 12884,
+  "extra90_pct": 23.5,
+  "extra30_pct": 28.0,
+  "max_m": 8565,
+  "min_m": 2308
+ },
+ {
+  "place": "Nanga Parbat",
+  "tile": "N35_00_E074",
+  "map_km2": 10066,
+  "surface90_km2": 12038,
+  "surface30_km2": 12402,
+  "extra90_pct": 19.6,
+  "extra30_pct": 23.2,
+  "max_m": 8080,
+  "min_m": 985
+ },
+ {
+  "place": "Hindu Kush",
+  "tile": "N36_00_E071",
+  "map_km2": 9939,
+  "surface90_km2": 11720,
+  "surface30_km2": 12042,
+  "extra90_pct": 17.9,
+  "extra30_pct": 21.2,
+  "max_m": 7686,
+  "min_m": 1580
+ },
+ {
+  "place": "Kathmandu mid-hills",
+  "tile": "N27_00_E085",
+  "map_km2": 10967,
+  "surface90_km2": 11889,
+  "surface30_km2": 12236,
+  "extra90_pct": 8.4,
+  "extra30_pct": 11.6,
+  "max_m": 4435,
+  "min_m": 87
+ },
+ {
+  "place": "Changtang, Tibet",
+  "tile": "N33_00_E088",
+  "map_km2": 10310,
+  "surface90_km2": 10418,
+  "surface30_km2": 10451,
+  "extra90_pct": 1.0,
+  "extra30_pct": 1.4,
+  "max_m": 6296,
+  "min_m": 4759
+ }
+]

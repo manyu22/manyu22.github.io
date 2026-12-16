@@ -290,6 +290,8 @@ p.hindi-words { font-size: 22px; line-height: 1.85; margin: 0 0 28px; }
 .launch { margin: 34px 0; border: 1px solid var(--line); border-radius: 6px; background: var(--tint); overflow: hidden; }
 .launch-inner { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 22px; align-items: center; padding: 24px; }
 .launch h2 { margin: 0 0 4px !important; font-size: 25px; }
+.launch-art { width: 112px; height: 112px; display: grid; place-items: center; font-size: 64px; }
+.launch-art img { width: 112px; height: 112px; border-radius: 8px; object-fit: cover; margin: 0; }
 .launch p { margin: 0 0 16px !important; color: var(--soft); font-size: 17px; line-height: 1.5; }
 .launch-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .prose .btn {

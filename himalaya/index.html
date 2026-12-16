@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <title>The Unfolded Himalaya</title>
+  <meta name="description" content="Iron the Hindu Kush Himalaya flat and see how much ground hides in its folds. An interactive 3D explorer built from satellite elevation data.">
+  <meta property="og:title" content="The Unfolded Himalaya">
+  <meta property="og:description" content="If you ironed the Hindu Kush Himalaya flat, the extra ground would cover almost all of Italy.">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="view" class="view" aria-label="3D map of the Hindu Kush Himalaya. Drag to turn, scroll to zoom, click anywhere to measure.">
+    <canvas id="gl"></canvas>
+    <div id="pins" class="pins"></div>
+    <div id="probe" class="probe" hidden></div>
+    <div id="loading" class="loading"><div class="spinner"></div><p>Loading 4.2 million km² of mountains…</p></div>
+  </div>
+
+  <header class="bar">
+    <a class="home" href="/">← Thought Log</a>
+    <h1 class="title">The Unfolded Himalaya</h1>
+    <div class="bar-tools">
+      <button id="iron" class="btn primary" type="button">Iron it out</button>
+      <button id="guide-toggle" class="btn" type="button" aria-expanded="true" aria-controls="guide">Guide</button>
+    </div>
+  </header>
+
+  <aside id="guide" class="guide" aria-label="Guide">
+    <div class="guide-head">
+      <span id="ch-count" class="label"></span>
+      <div class="guide-nav">
+        <button id="ch-prev" class="icon" type="button" aria-label="Previous chapter">←</button>
+        <button id="ch-next" class="icon" type="button" aria-label="Next chapter">→</button>
+      </div>
+    </div>
+    <article id="chapter" class="chapter"></article>
+  </aside>
+
+  <div class="layers" role="group" aria-label="Map layers">
+    <label class="chk"><input type="checkbox" id="lay-fold"> Hidden ground</label>
+    <label class="chk"><input type="checkbox" id="lay-rivers" checked> Rivers</label>
+    <label class="chk"><input type="checkbox" id="lay-places" checked> Places</label>
+    <label class="range"><span>Height ×<output id="exag-out">15 auto</output></span><input type="range" id="exag" min="1" max="40" step="1" value="15"></label>
+  </div>
+
+  <div id="card" class="card" hidden>
+    <button class="icon close" type="button" aria-label="Close">×</button>
+    <div class="card-body"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

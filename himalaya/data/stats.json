@@ -1,0 +1,306 @@
+{
+ "res_m": 90,
+ "map_km2": 4193220,
+ "surface_km2": 4483546,
+ "extra_km2": 290326,
+ "ratio": 1.0692,
+ "ref90": {
+  "surface_km2": 4483546,
+  "extra_km2": 290326,
+  "ratio": 1.0692
+ },
+ "bands": [
+  {
+   "from_m": 0,
+   "to_m": 500,
+   "map_km2": 304102,
+   "surface_km2": 309303,
+   "ratio": 1.0171
+  },
+  {
+   "from_m": 500,
+   "to_m": 1000,
+   "map_km2": 359399,
+   "surface_km2": 374626,
+   "ratio": 1.0424
+  },
+  {
+   "from_m": 1000,
+   "to_m": 1500,
+   "map_km2": 303241,
+   "surface_km2": 323937,
+   "ratio": 1.0683
+  },
+  {
+   "from_m": 1500,
+   "to_m": 2000,
+   "map_km2": 254716,
+   "surface_km2": 276021,
+   "ratio": 1.0836
+  },
+  {
+   "from_m": 2000,
+   "to_m": 2500,
+   "map_km2": 240313,
+   "surface_km2": 263374,
+   "ratio": 1.096
+  },
+  {
+   "from_m": 2500,
+   "to_m": 3000,
+   "map_km2": 295912,
+   "surface_km2": 320251,
+   "ratio": 1.0823
+  },
+  {
+   "from_m": 3000,
+   "to_m": 3500,
+   "map_km2": 260768,
+   "surface_km2": 286872,
+   "ratio": 1.1001
+  },
+  {
+   "from_m": 3500,
+   "to_m": 4000,
+   "map_km2": 284332,
+   "surface_km2": 315664,
+   "ratio": 1.1102
+  },
+  {
+   "from_m": 4000,
+   "to_m": 4500,
+   "map_km2": 446037,
+   "surface_km2": 484398,
+   "ratio": 1.086
+  },
+  {
+   "from_m": 4500,
+   "to_m": 5000,
+   "map_km2": 812743,
+   "surface_km2": 852002,
+   "ratio": 1.0483
+  },
+  {
+   "from_m": 5000,
+   "to_m": 5500,
+   "map_km2": 515085,
+   "surface_km2": 545704,
+   "ratio": 1.0594
+  },
+  {
+   "from_m": 5500,
+   "to_m": 6000,
+   "map_km2": 104190,
+   "surface_km2": 116308,
+   "ratio": 1.1163
+  },
+  {
+   "from_m": 6000,
+   "to_m": 6500,
+   "map_km2": 10853,
+   "surface_km2": 13014,
+   "ratio": 1.1991
+  },
+  {
+   "from_m": 6500,
+   "to_m": 7000,
+   "map_km2": 1180,
+   "surface_km2": 1595,
+   "ratio": 1.3516
+  },
+  {
+   "from_m": 7000,
+   "to_m": 8000,
+   "map_km2": 340,
+   "surface_km2": 465,
+   "ratio": 1.3709
+  },
+  {
+   "from_m": 8000,
+   "to_m": 9000,
+   "map_km2": 8,
+   "surface_km2": 12,
+   "ratio": 1.4058
+  }
+ ],
+ "slopes": [
+  {
+   "from": 0,
+   "to": 5,
+   "map_share": 0.305,
+   "hidden_share": 0.0035
+  },
+  {
+   "from": 5,
+   "to": 10,
+   "map_share": 0.1307,
+   "hidden_share": 0.0164
+  },
+  {
+   "from": 10,
+   "to": 20,
+   "map_share": 0.2169,
+   "hidden_share": 0.1138
+  },
+  {
+   "from": 20,
+   "to": 30,
+   "map_share": 0.1914,
+   "hidden_share": 0.2877
+  },
+  {
+   "from": 30,
+   "to": 45,
+   "map_share": 0.1438,
+   "hidden_share": 0.4782
+  },
+  {
+   "from": 45,
+   "to": 60,
+   "map_share": 0.0118,
+   "hidden_share": 0.0931
+  },
+  {
+   "from": 60,
+   "to": 90,
+   "map_share": 0.0004,
+   "hidden_share": 0.0072
+  }
+ ],
+ "nepal": {
+  "map_km2": 145585,
+  "hidden90_km2": 18058,
+  "pct90": 12.4,
+  "hidden30_km2": 22408,
+  "pct30": 15.4
+ },
+ "ruler": [
+  {
+   "place": "Everest & Khumbu",
+   "tile": "N27_00_E086",
+   "map_km2": 10967,
+   "surface90_km2": 12679,
+   "surface30_km2": 13067,
+   "extra90_pct": 15.6,
+   "extra30_pct": 19.1,
+   "max_m": 8726,
+   "min_m": 188
+  },
+  {
+   "place": "K2 & Baltoro",
+   "tile": "N35_00_E076",
+   "map_km2": 10066,
+   "surface90_km2": 12427,
+   "surface30_km2": 12884,
+   "extra90_pct": 23.5,
+   "extra30_pct": 28.0,
+   "max_m": 8565,
+   "min_m": 2308
+  },
+  {
+   "place": "Nanga Parbat",
+   "tile": "N35_00_E074",
+   "map_km2": 10066,
+   "surface90_km2": 12038,
+   "surface30_km2": 12402,
+   "extra90_pct": 19.6,
+   "extra30_pct": 23.2,
+   "max_m": 8080,
+   "min_m": 985
+  },
+  {
+   "place": "Hindu Kush",
+   "tile": "N36_00_E071",
+   "map_km2": 9939,
+   "surface90_km2": 11720,
+   "surface30_km2": 12042,
+   "extra90_pct": 17.9,
+   "extra30_pct": 21.2,
+   "max_m": 7686,
+   "min_m": 1580
+  },
+  {
+   "place": "Kathmandu mid-hills",
+   "tile": "N27_00_E085",
+   "map_km2": 10967,
+   "surface90_km2": 11889,
+   "surface30_km2": 12236,
+   "extra90_pct": 8.4,
+   "extra30_pct": 11.6,
+   "max_m": 4435,
+   "min_m": 87
+  },
+  {
+   "place": "Changtang, Tibet",
+   "tile": "N33_00_E088",
+   "map_km2": 10310,
+   "surface90_km2": 10418,
+   "surface30_km2": 10451,
+   "extra90_pct": 1.0,
+   "extra30_pct": 1.4,
+   "max_m": 6296,
+   "min_m": 4759
+  }
+ ],
+ "rivers": {
+  "total_m3s": 61328,
+  "total_km3_per_year": 1935,
+  "by_river": [
+   {
+    "river": "Ganges–Brahmaputra–Meghna",
+    "m3s": 27125,
+    "share": 0.4423
+   },
+   {
+    "river": "Irrawaddy",
+    "m3s": 11348,
+    "share": 0.185
+   },
+   {
+    "river": "Yangtze",
+    "m3s": 6607,
+    "share": 0.1077
+   },
+   {
+    "river": "Indus",
+    "m3s": 6000,
+    "share": 0.0978
+   },
+   {
+    "river": "Salween",
+    "m3s": 3550,
+    "share": 0.0579
+   },
+   {
+    "river": "Mekong",
+    "m3s": 2748,
+    "share": 0.0448
+   },
+   {
+    "river": "Amu Darya",
+    "m3s": 2114,
+    "share": 0.0345
+   },
+   {
+    "river": "Other rivers",
+    "m3s": 1052,
+    "share": 0.0172
+   },
+   {
+    "river": "Yellow River",
+    "m3s": 774,
+    "share": 0.0126
+   },
+   {
+    "river": "Tarim",
+    "m3s": 10,
+    "share": 0.0002
+   }
+  ]
+ },
+ "italy_km2": 302073,
+ "compare": {
+  "label": "Uttar Pradesh and Uttarakhand combined",
+  "km2": 294411
+ }
+}

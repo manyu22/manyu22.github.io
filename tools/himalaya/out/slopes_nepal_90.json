@@ -1,0 +1,50 @@
+{
+ "name": "Nepal",
+ "res_m": 90,
+ "map_km2": 145501,
+ "surface_km2": 163559,
+ "classes": [
+  {
+   "from": 0,
+   "to": 5,
+   "map_share": 0.1928,
+   "hidden_share": 0.0007
+  },
+  {
+   "from": 5,
+   "to": 10,
+   "map_share": 0.0527,
+   "hidden_share": 0.0039
+  },
+  {
+   "from": 10,
+   "to": 20,
+   "map_share": 0.173,
+   "hidden_share": 0.0553
+  },
+  {
+   "from": 20,
+   "to": 30,
+   "map_share": 0.2654,
+   "hidden_share": 0.2275
+  },
+  {
+   "from": 30,
+   "to": 45,
+   "map_share": 0.2794,
+   "hidden_share": 0.5433
+  },
+  {
+   "from": 45,
+   "to": 60,
+   "map_share": 0.0355,
+   "hidden_share": 0.157
+  },
+  {
+   "from": 60,
+   "to": 90,
+   "map_share": 0.0012,
+   "hidden_share": 0.0123
+  }
+ ]
+}

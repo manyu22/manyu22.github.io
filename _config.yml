@@ -40,6 +40,7 @@ comments_api: "https://pr4dvuexp26kwgizr2ny5dd4xe0oxumi.lambda-url.ap-south-1.on
 
 exclude:
   - comments-api
+  - tools
   - _config.local.yml
   - Gemfile
   - Gemfile.lock
