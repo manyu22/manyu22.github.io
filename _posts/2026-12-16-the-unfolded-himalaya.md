@@ -10,6 +10,9 @@ hero_alt: "A 3D view of the Hindu Kush Himalaya built from satellite elevation d
 hero_caption: "The explorer’s view of the Hindu Kush Himalaya: Copernicus elevation data and NASA Blue Marble imagery."
 image: /images/blog_images/unfolded-himalaya-og.jpg
 label: Interactive
+featured: true
+thumb: /images/blog_images/unfolded-himalaya-thumb.jpg
+cta: Open the explorer
 kicker: "Interactive · 3D explorer"
 description: "If you could iron the Hindu Kush Himalaya flat, how much ground would it cover?"
 summary: "I measured every slope of the Hindu Kush Himalaya from satellite data. Ironed flat, its folds hide ground almost the size of Italy."

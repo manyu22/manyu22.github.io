@@ -9,7 +9,7 @@ icon: /images/icons/sil.jpg
 description: We taught sand to think. Here is how, one layer at a time.
 label: Interactive
 kicker: Interactive · 14 chapters
-featured: true
+cta: Start the journey
 hero: /images/blog_images/sand-to-thought.jpg
 hero_alt: A felted wool grain of sand with a smiling face sits on a woolly beach. Behind it, a path of felt stepping stones climbs a hill, a silver crystal, a patterned wafer disc and a tiny chip with thread wires, up to a soft golden cloud of wool shaped like a thought.
 hero_caption: Sil’s journey, in felt. Illustration made with Google Gemini.

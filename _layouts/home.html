@@ -24,7 +24,7 @@ layout: default
       <span class="kicker">{{ p.kicker | default: p.label }}</span>
       <span class="feature-title">{{ p.title }}</span>
       <span class="feature-desc">{{ p.summary | default: p.description }}</span>
-      <span class="go">Start the journey →</span>
+      <span class="go">{{ p.cta | default: "Read more" }} →</span>
     </span>
   </a>
   {% endfor %}
