@@ -1,0 +1,133 @@
+{
+ "source": {
+  "boundary": "ICIMOD (2008) Outline Boundary of Hindu Kush Himalayan (HKH) Region, doi:10.26066/RDS.3924, CC BY 4.0",
+  "dem": "Copernicus DEM GLO-30 (ESA, produced using Copernicus WorldDEM-90, (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018)"
+ },
+ "method": "equal-area cells on authalic sphere (R=6371007.2 m); surface = cell x sqrt(1+gx^2+gy^2), central differences",
+ "tiles_used": 519,
+ "map_area_km2": 4195215,
+ "surface_area_km2": 4570602,
+ "extra_km2": 375388,
+ "ratio": 1.0895,
+ "highest_pixel_m": 8737.7880859375,
+ "highest_pixel_latlon": [
+  27.9892,
+  86.9256
+ ],
+ "bands": [
+  {
+   "from_m": 0,
+   "to_m": 500,
+   "map_km2": 304328,
+   "surface_km2": 314427,
+   "ratio": 1.0332
+  },
+  {
+   "from_m": 500,
+   "to_m": 1000,
+   "map_km2": 359593,
+   "surface_km2": 383265,
+   "ratio": 1.0658
+  },
+  {
+   "from_m": 1000,
+   "to_m": 1500,
+   "map_km2": 303400,
+   "surface_km2": 333056,
+   "ratio": 1.0977
+  },
+  {
+   "from_m": 1500,
+   "to_m": 2000,
+   "map_km2": 254872,
+   "surface_km2": 283913,
+   "ratio": 1.1139
+  },
+  {
+   "from_m": 2000,
+   "to_m": 2500,
+   "map_km2": 240427,
+   "surface_km2": 271075,
+   "ratio": 1.1275
+  },
+  {
+   "from_m": 2500,
+   "to_m": 3000,
+   "map_km2": 296061,
+   "surface_km2": 327419,
+   "ratio": 1.1059
+  },
+  {
+   "from_m": 3000,
+   "to_m": 3500,
+   "map_km2": 260936,
+   "surface_km2": 293747,
+   "ratio": 1.1257
+  },
+  {
+   "from_m": 3500,
+   "to_m": 4000,
+   "map_km2": 284455,
+   "surface_km2": 323248,
+   "ratio": 1.1364
+  },
+  {
+   "from_m": 4000,
+   "to_m": 4500,
+   "map_km2": 446189,
+   "surface_km2": 493079,
+   "ratio": 1.1051
+  },
+  {
+   "from_m": 4500,
+   "to_m": 5000,
+   "map_km2": 813018,
+   "surface_km2": 860798,
+   "ratio": 1.0588
+  },
+  {
+   "from_m": 5000,
+   "to_m": 5500,
+   "map_km2": 515248,
+   "surface_km2": 552277,
+   "ratio": 1.0719
+  },
+  {
+   "from_m": 5500,
+   "to_m": 6000,
+   "map_km2": 104269,
+   "surface_km2": 118709,
+   "ratio": 1.1385
+  },
+  {
+   "from_m": 6000,
+   "to_m": 6500,
+   "map_km2": 10885,
+   "surface_km2": 13441,
+   "ratio": 1.2349
+  },
+  {
+   "from_m": 6500,
+   "to_m": 7000,
+   "map_km2": 1184,
+   "surface_km2": 1653,
+   "ratio": 1.396
+  },
+  {
+   "from_m": 7000,
+   "to_m": 8000,
+   "map_km2": 340,
+   "surface_km2": 483,
+   "ratio": 1.4177
+  },
+  {
+   "from_m": 8000,
+   "to_m": 9000,
+   "map_km2": 9,
+   "surface_km2": 12,
+   "ratio": 1.4642
+  }
+ ],
+ "seconds": 623,
+ "res_m": 30
+}

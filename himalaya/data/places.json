@@ -1,5 +1,5 @@
 {
- "note": "fold_pct = extra true surface vs map area in a ~30 km square around the point (Copernicus GLO-90, our calculation)",
+ "note": "fold_pct = extra true surface vs map area in a ~30 km square around the point (Copernicus GLO-30, our calculation)",
  "places": [
   {
    "id": "everest",
@@ -9,8 +9,8 @@
    "kind": "peak",
    "height_m": 8849,
    "text": "The highest point on Earth, on the border of Nepal and China. Its height of 8,848.86 m comes from the joint China–Nepal survey of 2020.",
-   "fold_pct": 18.3,
-   "grid_mean_m": 6208
+   "fold_pct": 21.1,
+   "grid_mean_m": 6204
   },
   {
    "id": "k2",
@@ -20,8 +20,8 @@
    "kind": "peak",
    "height_m": 8611,
    "text": "The second-highest mountain, in the Karakoram, one of the most deeply folded parts of the region in our calculation.",
-   "fold_pct": 24.7,
-   "grid_mean_m": 5682
+   "fold_pct": 28.7,
+   "grid_mean_m": 5681
   },
   {
    "id": "kangchenjunga",
@@ -31,8 +31,8 @@
    "kind": "peak",
    "height_m": 8586,
    "text": "The third-highest mountain, on the border of Nepal and Sikkim in India.",
-   "fold_pct": 21.7,
-   "grid_mean_m": 6142
+   "fold_pct": 24.6,
+   "grid_mean_m": 6141
   },
   {
    "id": "nangaparbat",
@@ -42,8 +42,8 @@
    "kind": "peak",
    "height_m": 8126,
    "text": "The western anchor of the Himalaya. Its Rupal face rises about 4,600 m from base to summit, one of the tallest mountain faces anywhere.",
-   "fold_pct": 22.4,
-   "grid_mean_m": 5677
+   "fold_pct": 25.6,
+   "grid_mean_m": 5685
   },
   {
    "id": "tirichmir",
@@ -53,8 +53,8 @@
    "kind": "peak",
    "height_m": 7708,
    "text": "The highest peak of the Hindu Kush, at the western end of the region.",
-   "fold_pct": 24.6,
-   "grid_mean_m": 5724
+   "fold_pct": 28.4,
+   "grid_mean_m": 5723
   },
   {
    "id": "namchabarwa",
@@ -64,8 +64,8 @@
    "kind": "peak",
    "height_m": 7782,
    "text": "The eastern anchor of the Himalaya, where the Yarlung Tsangpo bends around it through one of the deepest canyons on Earth.",
-   "fold_pct": 26.8,
-   "grid_mean_m": 5271
+   "fold_pct": 30.7,
+   "grid_mean_m": 5276
   },
   {
    "id": "kailash",
@@ -75,8 +75,8 @@
    "kind": "peak",
    "height_m": 6638,
    "text": "A peak sacred to four religions. The headwaters of the Indus, Sutlej, Karnali and Yarlung Tsangpo (Brahmaputra) all rise near it.",
-   "fold_pct": 8.2,
-   "grid_mean_m": 5454
+   "fold_pct": 9.8,
+   "grid_mean_m": 5452
   },
   {
    "id": "gaumukh",
@@ -86,8 +86,8 @@
    "kind": "source",
    "height_m": null,
    "text": "The snout of the Gangotri Glacier, where the Bhagirathi, the source stream of the Ganga, emerges from the ice.",
-   "fold_pct": 23.4,
-   "grid_mean_m": 4758
+   "fold_pct": 26.8,
+   "grid_mean_m": 4756
   },
   {
    "id": "changtang",
@@ -97,8 +97,8 @@
    "kind": "plateau",
    "height_m": null,
    "text": "A vast high plateau of northern Tibet, mostly above 4,500 m. It is high but gentle, so ironing it flat adds very little ground.",
-   "fold_pct": 0.8,
-   "grid_mean_m": 5356
+   "fold_pct": 1.0,
+   "grid_mean_m": 5355
   },
   {
    "id": "baltoro",
@@ -108,8 +108,8 @@
    "kind": "glacier",
    "height_m": null,
    "text": "One of the longest glaciers outside the polar regions, flowing past K2 and the Gasherbrum peaks in the Karakoram.",
-   "fold_pct": 23.6,
-   "grid_mean_m": 4876
+   "fold_pct": 27.8,
+   "grid_mean_m": 4873
   },
   {
    "id": "tsangpo",
@@ -119,8 +119,8 @@
    "kind": "canyon",
    "height_m": null,
    "text": "Where the Yarlung Tsangpo (Brahmaputra) cuts through the eastern Himalaya, carving one of the deepest canyons on Earth.",
-   "fold_pct": 24.5,
-   "grid_mean_m": 3739
+   "fold_pct": 28.2,
+   "grid_mean_m": 3744
   },
   {
    "id": "threeparallel",
@@ -130,8 +130,8 @@
    "kind": "rivers",
    "height_m": null,
    "text": "The Jinsha (Yangtze), Lancang (Mekong) and Nu (Salween) run side by side here in deep gorges, a UNESCO World Heritage Site of exceptional biodiversity.",
-   "fold_pct": 18.1,
-   "grid_mean_m": 3069
+   "fold_pct": 21.8,
+   "grid_mean_m": 3066
   },
   {
    "id": "kathmandu",
@@ -141,8 +141,8 @@
    "kind": "city",
    "height_m": null,
    "text": "A valley city in Nepal's mid-hills, where the Himalaya's green middle belt is home to millions.",
-   "fold_pct": 6.5,
-   "grid_mean_m": 1430
+   "fold_pct": 9.0,
+   "grid_mean_m": 1432
   }
  ]
 }

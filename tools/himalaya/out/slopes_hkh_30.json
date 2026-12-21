@@ -1,0 +1,50 @@
+{
+ "name": "Hindu Kush Himalaya (ICIMOD)",
+ "res_m": 30,
+ "map_km2": 4195215,
+ "surface_km2": 4570602,
+ "classes": [
+  {
+   "from": 0,
+   "to": 5,
+   "map_share": 0.2775,
+   "hidden_share": 0.0025
+  },
+  {
+   "from": 5,
+   "to": 10,
+   "map_share": 0.1155,
+   "hidden_share": 0.0112
+  },
+  {
+   "from": 10,
+   "to": 20,
+   "map_share": 0.1929,
+   "hidden_share": 0.079
+  },
+  {
+   "from": 20,
+   "to": 30,
+   "map_share": 0.1977,
+   "hidden_share": 0.2333
+  },
+  {
+   "from": 30,
+   "to": 45,
+   "map_share": 0.1921,
+   "hidden_share": 0.5087
+  },
+  {
+   "from": 45,
+   "to": 60,
+   "map_share": 0.023,
+   "hidden_share": 0.1439
+  },
+  {
+   "from": 60,
+   "to": 90,
+   "map_share": 0.0014,
+   "hidden_share": 0.0214
+  }
+ ]
+}

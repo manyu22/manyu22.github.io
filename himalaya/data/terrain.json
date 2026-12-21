@@ -34,7 +34,7 @@
    451,
    241
   ],
-  "scale_km": 44.0,
+  "scale_km": 55.0,
   "encoding": "x = RG, y(south) = BA; 16-bit, 0.5 = 0"
  },
  "pour": {
@@ -46,7 +46,7 @@
    500
   ],
   "cum_max_km2": 2194465.0829232954,
-  "hidden_km2": 290326,
+  "hidden_km2": 375388,
   "encoding": "RG 16-bit: 0 = not plains, else cumulative km\u00b2 = (v-1)/65534*cum_max"
  }
 }

@@ -1,9 +1,9 @@
 {
- "res_m": 90,
- "map_km2": 4193220,
- "surface_km2": 4483546,
- "extra_km2": 290326,
- "ratio": 1.0692,
+ "res_m": 30,
+ "map_km2": 4195215,
+ "surface_km2": 4570602,
+ "extra_km2": 375388,
+ "ratio": 1.0895,
  "ref90": {
   "surface_km2": 4483546,
   "extra_km2": 290326,
@@ -13,158 +13,158 @@
   {
    "from_m": 0,
    "to_m": 500,
-   "map_km2": 304102,
-   "surface_km2": 309303,
-   "ratio": 1.0171
+   "map_km2": 304328,
+   "surface_km2": 314427,
+   "ratio": 1.0332
   },
   {
    "from_m": 500,
    "to_m": 1000,
-   "map_km2": 359399,
-   "surface_km2": 374626,
-   "ratio": 1.0424
+   "map_km2": 359593,
+   "surface_km2": 383265,
+   "ratio": 1.0658
   },
   {
    "from_m": 1000,
    "to_m": 1500,
-   "map_km2": 303241,
-   "surface_km2": 323937,
-   "ratio": 1.0683
+   "map_km2": 303400,
+   "surface_km2": 333056,
+   "ratio": 1.0977
   },
   {
    "from_m": 1500,
    "to_m": 2000,
-   "map_km2": 254716,
-   "surface_km2": 276021,
-   "ratio": 1.0836
+   "map_km2": 254872,
+   "surface_km2": 283913,
+   "ratio": 1.1139
   },
   {
    "from_m": 2000,
    "to_m": 2500,
-   "map_km2": 240313,
-   "surface_km2": 263374,
-   "ratio": 1.096
+   "map_km2": 240427,
+   "surface_km2": 271075,
+   "ratio": 1.1275
   },
   {
    "from_m": 2500,
    "to_m": 3000,
-   "map_km2": 295912,
-   "surface_km2": 320251,
-   "ratio": 1.0823
+   "map_km2": 296061,
+   "surface_km2": 327419,
+   "ratio": 1.1059
   },
   {
    "from_m": 3000,
    "to_m": 3500,
-   "map_km2": 260768,
-   "surface_km2": 286872,
-   "ratio": 1.1001
+   "map_km2": 260936,
+   "surface_km2": 293747,
+   "ratio": 1.1257
   },
   {
    "from_m": 3500,
    "to_m": 4000,
-   "map_km2": 284332,
-   "surface_km2": 315664,
-   "ratio": 1.1102
+   "map_km2": 284455,
+   "surface_km2": 323248,
+   "ratio": 1.1364
   },
   {
    "from_m": 4000,
    "to_m": 4500,
-   "map_km2": 446037,
-   "surface_km2": 484398,
-   "ratio": 1.086
+   "map_km2": 446189,
+   "surface_km2": 493079,
+   "ratio": 1.1051
   },
   {
    "from_m": 4500,
    "to_m": 5000,
-   "map_km2": 812743,
-   "surface_km2": 852002,
-   "ratio": 1.0483
+   "map_km2": 813018,
+   "surface_km2": 860798,
+   "ratio": 1.0588
   },
   {
    "from_m": 5000,
    "to_m": 5500,
-   "map_km2": 515085,
-   "surface_km2": 545704,
-   "ratio": 1.0594
+   "map_km2": 515248,
+   "surface_km2": 552277,
+   "ratio": 1.0719
   },
   {
    "from_m": 5500,
    "to_m": 6000,
-   "map_km2": 104190,
-   "surface_km2": 116308,
-   "ratio": 1.1163
+   "map_km2": 104269,
+   "surface_km2": 118709,
+   "ratio": 1.1385
   },
   {
    "from_m": 6000,
    "to_m": 6500,
-   "map_km2": 10853,
-   "surface_km2": 13014,
-   "ratio": 1.1991
+   "map_km2": 10885,
+   "surface_km2": 13441,
+   "ratio": 1.2349
   },
   {
    "from_m": 6500,
    "to_m": 7000,
-   "map_km2": 1180,
-   "surface_km2": 1595,
-   "ratio": 1.3516
+   "map_km2": 1184,
+   "surface_km2": 1653,
+   "ratio": 1.396
   },
   {
    "from_m": 7000,
    "to_m": 8000,
    "map_km2": 340,
-   "surface_km2": 465,
-   "ratio": 1.3709
+   "surface_km2": 483,
+   "ratio": 1.4177
   },
   {
    "from_m": 8000,
    "to_m": 9000,
-   "map_km2": 8,
+   "map_km2": 9,
    "surface_km2": 12,
-   "ratio": 1.4058
+   "ratio": 1.4642
   }
  ],
  "slopes": [
   {
    "from": 0,
    "to": 5,
-   "map_share": 0.305,
-   "hidden_share": 0.0035
+   "map_share": 0.2775,
+   "hidden_share": 0.0025
   },
   {
    "from": 5,
    "to": 10,
-   "map_share": 0.1307,
-   "hidden_share": 0.0164
+   "map_share": 0.1155,
+   "hidden_share": 0.0112
   },
   {
    "from": 10,
    "to": 20,
-   "map_share": 0.2169,
-   "hidden_share": 0.1138
+   "map_share": 0.1929,
+   "hidden_share": 0.079
   },
   {
    "from": 20,
    "to": 30,
-   "map_share": 0.1914,
-   "hidden_share": 0.2877
+   "map_share": 0.1977,
+   "hidden_share": 0.2333
   },
   {
    "from": 30,
    "to": 45,
-   "map_share": 0.1438,
-   "hidden_share": 0.4782
+   "map_share": 0.1921,
+   "hidden_share": 0.5087
   },
   {
    "from": 45,
    "to": 60,
-   "map_share": 0.0118,
-   "hidden_share": 0.0931
+   "map_share": 0.023,
+   "hidden_share": 0.1439
   },
   {
    "from": 60,
    "to": 90,
-   "map_share": 0.0004,
-   "hidden_share": 0.0072
+   "map_share": 0.0014,
+   "hidden_share": 0.0214
   }
  ],
  "nepal": {
@@ -300,7 +300,7 @@
  },
  "italy_km2": 302073,
  "compare": {
-  "label": "Uttar Pradesh and Uttarakhand combined",
-  "km2": 294411
+  "label": "Uttar Pradesh, Uttarakhand and Bihar combined",
+  "km2": 388574
  }
 }

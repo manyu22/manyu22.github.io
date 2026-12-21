@@ -320,7 +320,7 @@ ironBtn.addEventListener('click', () => { iron(!ironed); if (ironed && chapterIn
 /* ── guide chapters ──────────────────────────────────────────────────── */
 const st = stats, km = n => fmt(n) + ' km²', pct = r => ((r - 1) * 100).toFixed(1) + '%';
 const ITALY = st.italy_km2, italys = n => n / ITALY;
-pourTag.innerHTML = `<span class="tag">Folded away: ${km(st.extra_km2)}, about ${italys(st.extra_km2).toFixed(1)} Italys${st.compare ? ` · as big as ${st.compare.label}` : ''}</span>`;
+pourTag.innerHTML = `<span class="tag">Folded away: ${km(st.extra_km2)}, about ${italys(st.extra_km2).toFixed(1)} Italys${st.compare ? ` · about the size of ${st.compare.label}` : ''}</span>`;
 
 /* tiny Italy silhouettes for the scale row */
 const italyPath = (() => {
@@ -346,6 +346,7 @@ const riverTop = st.rivers.by_river.filter(r => r.river !== 'Other rivers' && r.
 const riverBars = riverTop.map(r => `<div class="bar-row"><span class="nm">${r.river.replace('Ganges–Brahmaputra–Meghna', 'Ganges–Brahmaputra')}</span><span class="track"><span class="fill b" style="width:${r.m3s / riverTop[0].m3s * 100}%"></span></span><span class="val">${fmt(Math.round(r.m3s / 100) * 100)}</span></div>`).join('');
 const view = (lon, lat, dist, el = 0.95, az = 0) => { const [x, z] = toScene(lon, lat); return { target: new THREE.Vector3(x, 0, z), dist, el, az }; };
 const R = st.res_m, N = st.nepal;
+const share = (lo, hi, k) => Math.round(st.slopes.filter(c => c.from >= lo && c.to <= hi).reduce((a, c) => a + c[k], 0) * 100);
 
 const CHAPTERS = [
   { t: 'The roof of Asia', v: view(83, 29.5, small ? 78 : 36), layers: { fold: false }, html: `
@@ -374,7 +375,7 @@ const CHAPTERS = [
     <p>Share of the region’s map area in each slope class, and its share of the hidden ground:</p>
     <div class="bars">${slopeRows}</div>
     <div class="legend"><span><i style="background:var(--sand)"></i>map area</span><span><i style="background:#b4593a"></i>hidden ground</span></div>
-    <p>Nearly half the region is gentler than 10° and adds almost nothing. The steep third, above 20°, holds nearly all the folded ground.</p>` },
+    <p>About <b>${share(0, 10, 'map_share')}%</b> of the region is gentler than 10° and adds almost nothing. The steeper <b>${share(20, 90, 'map_share')}%</b>, above 20°, holds <b>${share(20, 90, 'hidden_share')}%</b> of the folded ground.</p>` },
   { t: 'Nepal, plains to peaks', v: view(84.2, 28.2, small ? 26 : 13, 0.75, 0.05), layers: { fold: true }, html: `
     <p>Nepal climbs from the Terai plains through the Shivaliks and the middle hills to the highest peaks on Earth, all within about 200 km.</p>
     <div class="stat-row"><div class="stat"><b>${km(N.map_km2)}</b><span>on the map</span></div><div class="stat"><b>+${km(N.hidden30_km2)}</b><span>hidden, +${N.pct30}%</span></div></div>
