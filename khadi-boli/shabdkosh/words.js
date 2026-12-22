@@ -10,7 +10,7 @@ const SAY = {
   'kheti-khasam-seti': ['खेती खसम सेती', 'Farming goes with the master.'],
   'bighe-bhar-ki-milki': ['बीघे भर की मिलकी, रातों मारे किलकी', 'An estate of one bigha, and whooping all night.'],
   'maka-maan-ja': ['मका माण जा', 'I\'m telling you, give in.'],
-  'naas-ki-jad': ['ऐसी नास की जड़ पैदा हो रही म्हारे घर में।', 'Such a root of ruin has been born in our house.'],
+  'naas-ki-jad': ['नास की जड़', 'The root of ruin.'],
   'kuchh-kahve-to-khaane': ['कुछ कहवे तो खाने को आवे', 'Say anything and he comes to eat you.'],
   'buzurgon-ka-kaha-ar': ['बुजुर्गों का कहा अर आंवले का खाया देर तै स्वाद दिया करै।', 'What elders say and the amla you eat taste good only later.'],
   'gareeb-ki-joru-sab': ['गरीब की जोरू सब की भाब्बी, अर अमीर की जोरू सब की दाद्दी।', 'A poor man\'s wife is everyone\'s sister-in-law; a rich man\'s wife is everyone\'s grandmother.'],
@@ -23,6 +23,7 @@ const SAY = {
 const CATS = { little: 'Little words', people: 'People', home: 'Home & food', field: 'Field & money', mood: 'Manner & mood', readers: 'Added by readers' };
 // [word, roman, standard Hindi, part of speech, meaning, category, saying, note]
 const SEED = [
+  ['बोब्बो', 'bobbo', 'छोटी बहन', 'Noun', 'Little sister: said with love.', 'people', null, 'My favourite word in the language, and what I call my own little sister.', true],
   ['तै', 'tai', 'से', 'Postposition', 'From; than.', 'little', 'ghar-tai-baahar-do', 'Used for both "from home" and "better than".'],
   ['अर', 'ar', 'और', 'Conjunction', 'And.', 'little', 'buzurgon-ka-kaha-ar'],
   ['नी', 'ni', 'नहीं', 'Adverb', 'Not.', 'little', 'teen-cheez-kadhi-adhoori'],
@@ -33,7 +34,6 @@ const SEED = [
   ['बर', 'bar', 'बार', 'Noun', 'A time, an occasion: एक बर, once.', 'little', 'kaath-ki-haanddi-choolhe'],
   ['सेती', 'seti', 'से', 'Postposition', 'With; by.', 'little', 'kheti-khasam-seti', 'An old form of से that also turns up in medieval Hindi verse.'],
   ['पिच्छै', 'pichchhai', 'पीछे', 'Adverb', 'Behind; after.', 'little', 'kisi-ke-pichhai-kutte'],
-  ['म्हारे', 'mhaare', 'हमारे', 'Pronoun', 'Our.', 'little', 'naas-ki-jad', 'म्हारा, म्हारी and म्हारे change with the noun, like हमारा.'],
   ['आवे', 'aave', 'आता है', 'Verb', 'Comes.', 'little', 'kuchh-kahve-to-khaane'],
   ['कहवे', 'kahve', 'कहे, कहो', 'Verb', 'Says; if one says.', 'little', 'kuchh-kahve-to-khaane'],
   ['मका', 'maka', 'मैं कहता हूँ', 'Phrase', 'I tell you; I\'m telling you. Said to press a point.', 'little', 'maka-maan-ja', 'Short for मैं कहूँ.'],
@@ -47,12 +47,21 @@ const SEED = [
   ['दाद्दी', 'daaddi', 'दादी', 'Noun', 'Father\'s mother; grandmother.', 'people', 'gareeb-ki-joru-sab'],
   ['रोट्टी', 'rotti', 'रोटी', 'Noun', 'Flatbread; a meal.', 'home', 'ghar-tai-baahar-do'],
   ['हांड्डी', 'haanddi', 'हांडी', 'Noun', 'A cooking pot.', 'home', 'kaath-ki-haanddi-choolhe'],
+  ['गोस्सा', 'gossa', 'उपला', 'Noun', 'A cake of cow dung, dried in the sun and burnt as fuel in the chulha.', 'home', null, 'Plural गोस्से.'],
+  ['बिटोड़ा', 'bitoda', 'उपलों का भंडार', 'Noun', 'A store-house for gossas: dung cakes stacked and covered so the damp can\'t get to them.', 'home', null, 'गोस्से का बिटोड़ा, the bitoda where the gossas are kept.'],
+  ['लत्ते', 'latte', 'कपड़े', 'Noun', 'Clothes.', 'home', null],
+  ['बुशर्ट', 'bushirt', 'कमीज़', 'Noun', 'A shirt.', 'home', null, 'From the English "bush shirt", a loose shirt worn untucked.'],
+  ['कोठा', 'kotha', 'छत', 'Noun', 'The roof of the house.', 'home', null],
+  ['चा', 'cha', 'चाय', 'Noun', 'Tea.', 'home', null],
+  ['डांगर', 'daangar', 'पशु, मवेशी', 'Noun', 'Domestic animals: the cows and buffaloes of the house.', 'field', null],
+  ['जोहड़', 'johad', 'तालाब', 'Noun', 'A village pond.', 'field', null],
+  ['रेहपटा', 'rehpta', 'थप्पड़', 'Noun', 'A slap.', 'mood', null],
   ['बीघा', 'bigha', 'बीघा', 'Noun', 'A measure of land, its size varying from place to place.', 'field', 'bighe-bhar-ki-milki'],
   ['मिलकी', 'milki', 'मिल्कियत', 'Noun', 'Landed property; an estate.', 'field', 'bighe-bhar-ki-milki'],
   ['किलकी', 'kilki', 'किलकारी', 'Noun', 'A loud whoop, like the cry raised at night to drive animals from the crop.', 'field', 'bighe-bhar-ki-milki'],
   ['करज', 'karaj', 'क़र्ज़', 'Noun', 'Debt.', 'field', 'teen-cheez-kadhi-adhoori'],
   ['मरज', 'maraj', 'मर्ज़', 'Noun', 'Illness.', 'field', 'teen-cheez-kadhi-adhoori'],
-].map(([w, r, std, pos, en, cat, say, note]) => ({ w, r, std, pos, en, cat, say, note, ex: SAY[say][0], exEn: SAY[say][1], seed: true }));
+].map(([w, r, std, pos, en, cat, say, note, fav]) => ({ w, r, std, pos, en, cat, say, note, fav, ex: say ? SAY[say][0] : '', exEn: say ? SAY[say][1] : '', seed: true, where: say ? undefined : ['Saharanpur'] }));
 let WORDS = SEED.slice();
 
 // ───────────── dictionary ─────────────
@@ -63,10 +72,10 @@ function mark(text, w) {
   return i < 0 || !w ? t : t.slice(0, i) + '<mark>' + esc(w) + '</mark>' + t.slice(i + esc(w).length);
 }
 function entry(e, preview) {
-  const credit = e.seed ? `<a class="src" href="../sayings/#${e.say}">From the sayings ↗</a>`
+  const credit = e.seed ? (e.say ? `<a class="src" href="../sayings/#${e.say}">From the sayings ↗</a>` : `<span class="src by">${e.fav ? '♥ ' : ''}From my family</span>`)
     : `<span class="src by">${preview ? 'Added by ' + esc(e.by || 'you') : 'Added by ' + esc(e.by || 'a reader')}</span>`;
   const where = (e.where || []).map(d => `<span class="chip">${esc(d)}</span>`).join('');
-  return `<article class="entry${e.seed ? '' : ' reader'}${e.kind === 'saying' ? ' saying' : ''}">
+  return `<article class="entry${e.fav ? ' fav' : ''}${e.seed ? '' : ' reader'}${e.kind === 'saying' ? ' saying' : ''}">
     <div class="say-top"><span class="kind">${esc(e.pos || (e.kind === 'saying' ? 'Saying' : 'Word'))}</span>${credit}</div>
     <h3><span class="e-w" lang="hi">${esc(e.w) || '<span class="ph">…</span>'}</span>${e.r ? `<span class="e-r">${esc(e.r)}</span>` : ''}</h3>
     ${e.en ? `<p class="e-en">${esc(e.en)}</p>` : ''}

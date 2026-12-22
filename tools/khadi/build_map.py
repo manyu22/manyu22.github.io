@@ -45,8 +45,8 @@ DIST = {
     "Shahdara": ("शाहदरा", 1, "Shahdara (Delhi)"),
 }
 NOTE = {
-    "Karnal": "Some use; Haryanvi is the main speech.",
-    "Yamunanagar": "Possibly some use; Haryanvi and Punjabi are more common.",
+    "Karnal": "Some use along the Yamuna, where the Khadar boli is close to Khadi Boli. Inland, Bangru takes over.",
+    "Yamunanagar": "Possibly some use; Ambalvi, Khadar and Punjabi are more common.",
     "Garhwal": "Only the Kotdwar plains; the hills speak Garhwali.",
     "Dehradun": "The Doon valley plains; the hills around speak Garhwali and Jaunsari.",
     "Nainital": "The plains around Haldwani; the hills speak Kumaoni.",

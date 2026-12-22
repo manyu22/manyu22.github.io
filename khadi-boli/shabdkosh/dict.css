@@ -126,3 +126,5 @@ main > section.dict, main > section.dict-tools, main > section.contrib { max-wid
   .q { font-size: 21px; }
 }
 #form[hidden], .done[hidden], .contrib[hidden] { display: none; }
+.entry.fav { border: 1.5px solid var(--khadi); }
+.entry.fav .e-w { font-size: 44px; }

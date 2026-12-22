@@ -17,9 +17,21 @@ kicker: "Interactive · 3-part series"
 description: "Khadi Boli, the rustic speech of the upper doab, is the base of both Hindi and Urdu. A map, its sayings and a dictionary anyone can add to."
 summary: "Standard Hindi grew out of the village speech of the upper doab. A map of where it lives, the sayings it carries, and a dictionary you can add to."
 ---
-My family is from Saharanpur, and at home we speak Khadi Boli. We say रोट्टी, not रोटी. We say तै where Hindi says से, and नी where it says नहीं. For a long time I thought of it as just the "rough" way of speaking Hindi.
+My family is from Saharanpur, and at home we speak Khadi Boli. We say रोट्टी, not रोटी. We say घर तै आया, "came from home", where standard Hindi says घर से आया, and नी for नहीं, "not". For a long time I thought of it as just the "rough" way of speaking Hindi.
+
+A few more, the kind you hear any day in a western UP home:
+
+| At home | Standard Hindi | What it means |
+|---|---|---|
+| तन्ने तो कमाल कर दिया | तूने तो कमाल कर दिया | "You've really done it now": तन्ने for तूने |
+| किसका जाकत तू? | तू किसका लड़का है? | "Whose boy are you?": जाकत for a son or child |
+| इंघे कू आजा, उंघे ना जा | इधर आ जा, उधर मत जा | "Come here, don't go there": इंघे and उंघे for इधर and उधर, कू for को, ना for मत |
+| मेरे भीतर तो भोला बाबा ही है | मेरे अंदर तो भगवान शिव ही हैं | "Inside me is Bhola Baba himself": भीतर for अंदर, and Shiva as भोला बाबा |
+| तेरा नास जा | तेरा नाश हो | "May you be ruined": a curse, नास for नाश |
 
 It turns out to be the other way round. **Standard Hindi, and Urdu too, grew out of this village speech** of the land between the Yamuna and the Ganga, around Meerut, Muzaffarnagar and Saharanpur. So I've built a small series about it.
+
+Why write it? Growing up, if a Khadi Boli word slipped out, someone would call me *गंवार*, a villager. Its own people rarely give it respect, and this series is my attempt to break that stereotype. A language its own people don't respect slowly dies. Our neighbours in Haryana show the other way: through pride and respect, they have lifted their bolis, under the umbrella of Haryanvi, to a place of honour.
 
 <div class="launch">
   <div class="launch-inner">

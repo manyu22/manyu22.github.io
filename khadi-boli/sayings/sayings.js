@@ -31,16 +31,19 @@ const S = [
     lit: 'I\'m telling you, give in.',
     mean: 'A firm nudge to someone digging their heels in: I\'m telling you, agree now and stop being stubborn. In standard Hindi you\'d say "मैं कह रहा हूँ, मान जा, ज़िद मत कर".',
     note: 'मका squeezes "मैं कहूँ", I tell you, into one word. माण जा is मान जा, give in or agree, said with the retroflex ण that Khadi Boli often uses where Hindi has न.' },
-  { src: 'film', url: 'https://www.youtube.com/watch?v=oclQpYNsa-o&t=356s', kind: 'Idiom', rom: 'Naas ki jad',
+  { src: 'family', kind: 'Idiom', rom: 'Tal ja inghe se',
+    t: [['टल', 'चल', 'word'], ' जा ', ['इंघे', 'यहाँ', 'word'], ' से'],
+    lit: 'Move off from here.',
+    mean: 'Get away from here; clear off. In standard Hindi, "चल जा यहाँ से".',
+    note: 'टल is to move off or get out of the way, as in standard टलना. इंघे is इधर, here.' },
+  { src: 'family', kind: 'Idiom', rom: 'Naas ki jad',
     t: [['नास', 'नाश', 'word'], ' की जड़'],
     lit: 'The root of ruin.',
-    mean: 'A troublemaker who brings grief on the whole family, usually said of a son who keeps landing everyone in it.',
-    hist: 'In the film a mother sighs: <span lang="hi">"ऐसी नास की जड़ पैदा हो रही म्हारे घर में।"</span>' },
-  { src: 'film', url: 'https://www.youtube.com/watch?v=oclQpYNsa-o&t=1374s', kind: 'Idiom', rom: 'Kuchh kahve to khaane ko aave',
+    mean: 'A troublemaker who brings grief on the whole family, usually said of a son who keeps landing everyone in it.' },
+  { src: 'family', kind: 'Idiom', rom: 'Kuchh kahve to khaane ko aave',
     t: ['कुछ ', ['कहवे', 'कहो', 've'], ' तो खाने को ', ['आवे', 'आता है', 've'], ''],
     lit: 'Say anything and he comes to eat you.',
-    mean: 'Someone so short-tempered that the smallest remark makes them snap at you.',
-    hist: 'In the film it is said of the hero: <span lang="hi">"सारे दिन गांव में उल्टे सुल्टे काम करे, कुछ कहवे तो खाने को आवे।"</span>' },
+    mean: 'Someone so short-tempered that the smallest remark makes them snap at you.' },
   { src: 'kbs', kind: 'Proverb', rom: 'Buzurgon ka kaha ar aanvle ka khaaya der tai svaad diya karai',
     t: ['बुजुर्गों का कहा ', ['अर', 'और', 'ar'], ' आंवले का खाया देर ', ['तै', 'से', 'tai'], ' स्वाद ', ['दिया करै', 'देता है', 'ai'], '।'],
     lit: 'What elders say and the amla you eat taste good only later.',
@@ -71,7 +74,7 @@ const S = [
     lit: 'To set the dogs on someone.',
     mean: 'To harass someone for no reason, usually out of jealousy.' },
 ];
-const SRC = { family: 'From my family, Saharanpur', kbs: 'Khadi Boli Shabdkosh', film: 'Dhakad Chora (2004) · also said at home' };
+const SRC = { family: 'From my family, Saharanpur', kbs: 'Khadi Boli Shabdkosh' };
 
 const box = document.getElementById('sayings'), std = document.getElementById('std'), fl = document.getElementById('filters');
 let only = null;
@@ -83,7 +86,7 @@ function render() {
       ? `<span class="w${only && x[2] !== only ? '' : ' on'}" data-f="${x[2]}" title="${F[x[2]][0]}"><span class="k">${x[0]}</span><span class="s">${x[1]}</span></span>`
       : x).join('');
     const id = s.rom.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 4).join('-');
-    return `<article id="${id}" class="say${s.src === 'family' ? ' fam' : ''}${s.src === 'film' ? ' film' : ''}">
+    return `<article id="${id}" class="say${s.src === 'family' ? ' fam' : ''}">
       <div class="say-top"><span class="kind">${s.kind}</span>${s.url ? `<a class="src" href="${s.url}" target="_blank" rel="noopener">${SRC[s.src]} ↗</a>` : `<span class="src">${SRC[s.src]}</span>`}</div>
       <p class="line" lang="hi">${line}</p>
       <p class="rom">${s.rom}</p>
