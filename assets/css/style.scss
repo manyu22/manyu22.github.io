@@ -103,6 +103,8 @@ a { color: inherit; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .site-footer a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--ink); }
+.site-footer .made-by { flex-basis: 100%; margin: 4px 0 0; font: italic 15px/1.5 var(--serif); }
+.site-footer .made-by a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 
 /* ── Shared bits ──────────────────────────────────── */
 .label {

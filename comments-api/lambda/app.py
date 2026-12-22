@@ -11,6 +11,8 @@ Routes
   POST /comments   {post, title, url, name, email, body, website, visitor} -> 202 {status:"pending"}
   GET  /moderate?k=<key>&a=approve|delete&s=<sig>   -> confirmation page (no change yet)
   POST /moderate   (form: k, a, s, reply)           -> applies the action
+  GET  /words                                       -> {words:[...]}  approved Khadi Boli dictionary entries
+  POST /words  {word, roman, standard, meaning, example, example_en, districts, elsewhere, name, email, consent, website, visitor} -> 202
 """
 import base64
 import hashlib
@@ -387,7 +389,8 @@ def notify_owner(item, base):
 MOD_CSS = ("body{margin:0;background:#f7f6f2;color:#1d1c1a;font:16px/1.55 -apple-system,'Segoe UI',Inter,sans-serif}"
            ".w{max-width:560px;margin:48px auto;padding:0 20px}h1{font:500 28px/1.2 Georgia,serif;margin:0 0 16px}"
            "blockquote{margin:0 0 20px;padding:12px 16px;background:#fff;border-left:3px solid #e3c48d;white-space:pre-wrap}"
-           "textarea{width:100%;min-height:90px;font:inherit;padding:10px;border:1px solid #e3e0d8;border-radius:6px;box-sizing:border-box}"
+           "input:not([type=hidden]){width:100%;font:inherit;padding:9px 10px;border:1px solid #e3e0d8;border-radius:6px;box-sizing:border-box;margin-bottom:12px}"
+           ".wf textarea{margin-bottom:12px}textarea{width:100%;min-height:90px;font:inherit;padding:10px;border:1px solid #e3e0d8;border-radius:6px;box-sizing:border-box}"
            "button{font:500 15px inherit;padding:10px 18px;border-radius:4px;border:1px solid #1d1c1a;background:#1d1c1a;color:#fff;cursor:pointer}"
            "button.del{background:#fff;color:#a12b2b;border-color:#e3c3c3}.m{color:#716d65}label{display:block;margin:0 0 6px}")
 
@@ -408,7 +411,9 @@ def moderate(method, q, form):
         return mod_page("Link not valid", "<h1>This link isn't valid</h1>", 403)
     it = store().get(pk, sk)
     if not it:
-        return mod_page("Comment not found", "<h1>Comment not found</h1><p class=m>It may already have been deleted.</p>", 404)
+        return mod_page("Not found", "<h1>Not found</h1><p class=m>It may already have been deleted.</p>", 404)
+    if sk.startswith("W#"):
+        return moderate_word(method, key, action, sig, it, form)
     e = html.escape
     title = it.get("title") or pk[2:]
     if method == "GET":
@@ -430,6 +435,113 @@ def moderate(method, q, form):
         return mod_page("Approved", f"<h1>Approved</h1><p class=m>{e(it['name'])}’s comment is now live.{link}</p>")
     store().delete_existing(pk, sk)
     return mod_page("Deleted", f"<h1>Deleted</h1><p class=m>{e(it['name'])}’s comment was removed.</p>")
+
+
+# ───────────────────────── Khadi Boli dictionary contributions ─────────────────────────
+WORDS_PK = "W#khadi-boli"
+WORD_FIELDS = {"word": 160, "roman": 60, "standard": 60, "meaning": 400, "example": 200, "example_en": 200, "elsewhere": 80}
+WORD_EDITABLE = ("word", "roman", "standard", "meaning", "example", "example_en")
+DISTRICT_RE = re.compile(r"^[A-Za-z][A-Za-z ()\-]{1,39}$")
+RL_WORD, RL_WORD_IP = (12, 3600), (30, 3600)
+WORDS_URL = "/khadi-boli/shabdkosh/"
+
+
+def public_word(it):
+    w = {k: it.get(k, "") for k in WORD_FIELDS}
+    w.update(id=it["sk"].rsplit("#", 1)[-1], kind=it.get("kind", "word"), districts=it.get("districts", []), name=it.get("name", ""), created=it["created"])
+    return w
+
+
+def get_words(origin):
+    items = [public_word(it) for it in store().query(WORDS_PK, "W#") if it.get("status") == "approved"]
+    return resp(200, {"words": items}, origin)
+
+
+def post_word(data, ip, origin, base):
+    if data.get("website"):
+        return resp(202, {"status": "pending"}, origin)
+    f = {k: clean(data.get(k), n) for k, n in WORD_FIELDS.items()}
+    name, email = clean(data.get("name"), MAX_NAME), clean(data.get("email"), MAX_EMAIL)
+    dists = data.get("districts") or []
+    if not isinstance(dists, list):
+        dists = []
+    dists = [d for d in (clean(str(x), 40) for x in dists[:12]) if DISTRICT_RE.match(d)]
+    if not f["word"]:
+        return resp(400, {"error": "Please add the word."}, origin)
+    if not f["meaning"] and not f["standard"]:
+        return resp(400, {"error": "Please tell us what it means."}, origin)
+    if data.get("consent") is not True:
+        return resp(400, {"error": "Please tick the box to let us share it."}, origin)
+    if email and not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
+        return resp(400, {"error": "That email address doesn't look right. Leave it blank if you prefer."}, origin)
+    if re.search(r"https?://", " ".join(f.values())):
+        return resp(400, {"error": "Please leave links out."}, origin)
+    visitor = str(data.get("visitor", ""))[:64]
+    if not rate_ok("w:" + h("ip:" + ip), RL_WORD_IP) or (visitor and not rate_ok("wv:" + h("v:" + visitor), RL_WORD)):
+        return resp(429, {"error": "You've sent a lot of words just now. Thank you! Please wait a little before adding more."}, origin)
+    wid, created = uuid.uuid4().hex[:12], now_iso()
+    kind = "saying" if data.get("kind") == "saying" else "word"
+    item = {"pk": WORDS_PK, "sk": f"W#{created}#{wid}", "status": "pending", "kind": kind, **f, "districts": dists,
+            "name": name, "email": email, "created": created, "license": "CC BY-SA 4.0"}
+    store().put(item)
+    notify_word(item, base)
+    return resp(202, {"status": "pending", "id": wid}, origin)
+
+
+def word_where(it):
+    return ", ".join(it.get("districts", []) + ([it["elsewhere"]] if it.get("elsewhere") else [])) or "not given"
+
+
+def notify_word(item, base):
+    if not OWNER_EMAIL or not rate_ok("mail", RL_MAIL):
+        return
+    key = b64(item["pk"] + "\x1f" + item["sk"])
+    link = lambda a: f"{base}/moderate?k={key}&a={a}&s={sign(key, a)}"
+    who = item["name"] or "someone"
+    rows = [("Word", item["word"] + (f"  ({item['roman']})" if item["roman"] else "")), ("Standard Hindi", item["standard"]),
+            ("Meaning", item["meaning"]), ("Example", item["example"]), ("Example in English", item["example_en"]),
+            ("Where", word_where(item)), ("From", who + (f" <{item['email']}>" if item["email"] else ""))]
+    rows = [(k, v) for k, v in rows if v]
+    text = "New Khadi Boli word\n\n" + "\n".join(f"{k}: {v}" for k, v in rows) + f"\n\nReview: {link('approve')}\nDelete: {link('delete')}\n"
+    e = html.escape
+    body = (f"<div style=\"font:15px/1.5 -apple-system,Segoe UI,sans-serif;max-width:560px\">"
+            f"<p style=\"color:#716d65;margin:0 0 4px\">New {item['kind']} for the Khadi Boli dictionary</p>"
+            f"<h2 style=\"margin:0 0 16px;font:400 34px/1.3 serif;color:#b0582a\">{e(item['word'])}</h2><table style=\"border-collapse:collapse;margin-bottom:20px\">"
+            + "".join(f"<tr><td style=\"color:#716d65;padding:3px 14px 3px 0;vertical-align:top\">{e(k)}</td><td style=\"padding:3px 0\">{e(v)}</td></tr>" for k, v in rows[1:])
+            + f"</table><a href=\"{link('approve')}\" style=\"display:inline-block;background:#1d1c1a;color:#fff;padding:10px 18px;border-radius:4px;text-decoration:none;margin-right:8px\">Review, edit and approve</a>"
+            f"<a href=\"{link('delete')}\" style=\"display:inline-block;color:#1d1c1a;padding:10px 18px;border:1px solid #e3e0d8;border-radius:4px;text-decoration:none\">Delete</a></div>")
+    try:
+        mailer().send(OWNER_EMAIL, f"New Khadi Boli {item['kind']} from {who}: {item['word']}", text, body)
+    except Exception as ex:
+        log.error("mail failed: %r", ex)
+
+
+def moderate_word(method, key, action, sig, it, form):
+    e, pk, sk = html.escape, it["pk"], it["sk"]
+    if method == "GET":
+        state = {"pending": "Waiting for approval", "approved": "Already live"}.get(it.get("status"), it.get("status"))
+        meta = f"<p class=m>{e(state)} · from {e(it.get('name') or 'someone')} · {e(word_where(it))}</p>"
+        if action == "delete":
+            return mod_page("Delete word", meta + f"<h1>{e(it['word'])}</h1><blockquote>{e(it.get('meaning', ''))}</blockquote>"
+                            f"<form method=post><input type=hidden name=k value='{e(key)}'><input type=hidden name=a value=delete>"
+                            f"<input type=hidden name=s value={sig}><button class=del>Delete word</button></form>")
+        labels = {"word": "Word (Devanagari)", "roman": "In English letters", "standard": "Standard Hindi",
+                  "meaning": "Meaning", "example": "Example sentence", "example_en": "Example in English"}
+        fields = "".join(f"<label for={k}>{labels[k]}</label>" + (
+            f"<textarea id={k} name={k}>{e(it.get(k, ''))}</textarea>" if k == "meaning" else
+            f"<input id={k} name={k} value='{e(it.get(k, ''))}'>") for k in WORD_EDITABLE)
+        return mod_page("Review word", meta + f"<h1>Review a word</h1><p class=m>Fix anything before it goes live.</p>"
+                        f"<form method=post class=wf><input type=hidden name=k value='{e(key)}'><input type=hidden name=a value=approve>"
+                        f"<input type=hidden name=s value={sig}>{fields}<p></p><button>Approve and publish</button></form>")
+    if action == "approve":
+        upd = {k: clean(form.get(k), WORD_FIELDS[k]) for k in WORD_EDITABLE if k in form}
+        if not upd.get("word", it["word"]):
+            return mod_page("Missing word", "<h1>The word can't be empty</h1><p class=m>Go back and fill it in.</p>", 400)
+        store().update(pk, sk, {**upd, "status": "approved", "approved": now_iso()})
+        word = upd.get("word", it["word"])
+        return mod_page("Approved", f"<h1>Approved</h1><p class=m>{e(word)} is now in the dictionary. <a href='https://panwar.dev{WORDS_URL}'>See it →</a></p>")
+    store().delete_existing(pk, sk)
+    return mod_page("Deleted", f"<h1>Deleted</h1><p class=m>{e(it['word'])} was removed.</p>")
 
 
 # Connect during Lambda's init phase (faster CPU, not counted against the request timeout).
@@ -454,7 +566,7 @@ def handler(event, context=None):
 
     try:
         if path == "/moderate":
-            form = {k: v[0] for k, v in parse_qs(raw).items()} if method == "POST" else {}
+            form = {k: v[0] for k, v in parse_qs(raw, keep_blank_values=True).items()} if method == "POST" else {}
             return moderate(method, q, form)
         if method == "OPTIONS":
             return resp(204, None, origin)
@@ -471,6 +583,8 @@ def handler(event, context=None):
             return get_reactions(q, origin) if method == "GET" else post_reactions(data, ip, origin)
         if path == "/comments":
             return get_comments(q, origin) if method == "GET" else post_comment(data, ip, origin, base)
+        if path == "/words":
+            return get_words(origin) if method == "GET" else post_word(data, ip, origin, base)
         return resp(404, {"error": "Not found."}, origin)
     except json.JSONDecodeError:
         return resp(400, {"error": "Bad request."}, origin)

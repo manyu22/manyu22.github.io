@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <title>Muhavare and Idioms</title>
+  <meta name="description" content="Khadi Boli sayings and idioms as they are said in the upper doab, what they mean, and what each one shows about the dialect.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Muhavare and Idioms">
+  <meta property="og:description" content="Khadi Boli sayings and idioms as they are said in the upper doab, what they mean, and what each one shows about the dialect.">
+  <meta property="og:url" content="https://panwar.dev/khadi-boli/sayings/">
+  <meta property="og:image" content="https://panwar.dev/images/blog_images/khadi-boli-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="top"><a href="../">← Part 1: The speech behind Hindi</a></header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">Languages · Part 2 of 3</p>
+      <h1><span class="hi" lang="hi">मुहावरे</span>Muhavare and idioms</h1>
+      <p class="lede">A proverb carries a dialect better than a grammar book does. Each of these is written the way it is said in the upper doab. Switch on standard Hindi to see exactly which words change.</p>
+    </section>
+
+    <section class="say-tools">
+      <label class="switch"><input type="checkbox" id="std"><span class="track"><span class="knob"></span></span>Show in standard Hindi</label>
+      <div class="filters" id="filters" role="group" aria-label="Filter by feature"></div>
+    </section>
+
+    <section class="sayings" id="sayings" aria-live="polite"></section>
+
+    <section class="add">
+      <div class="add-card">
+        <h2>Know one we've missed?</h2>
+        <p>Write it the way it's said at home, in English letters or Devanagari, tell us what it means and tap your district on the map. It takes a minute.</p>
+        <a class="btn-add" href="../shabdkosh/?add=saying">Add a saying</a>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li>Sayings marked <b>Khadi Boli Shabdkosh</b> are quoted with credit from <a href="https://khadibolishabdkosh.com/khadi-boli-sayings/">khadibolishabdkosh.com</a>, Avdhesh Tondak's collection of Western UP words and sayings. The meanings and notes here are ours.</li>
+        <li>Sayings marked <b>Dhakad Chora</b> are heard in the film <em>Dhakad Chora</em> (2004, Sonotek Films), linked at the moment they're said.</li>
+        <li>S. W. Fallon, ed. R. C. Temple, <em>A Dictionary of Hindustani Proverbs</em> (Benares, 1886), collected 1870–1880; public domain.</li>
+        <li>Grammar notes after <em>Kauravi</em> descriptions in Hindi dialect surveys: <span lang="hi">तै</span> for से, <span lang="hi">अर</span> for और, <span lang="hi">नी</span> for नहीं, habitual verbs like <span lang="hi">करै</span>, and doubled consonants.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="sayings.js"></script>
+</body>
+</html>

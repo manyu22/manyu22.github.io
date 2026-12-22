@@ -1,0 +1,154 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <title>Words from Home</title>
+  <meta name="description" content="A growing dictionary of Khadi Boli, written the way it is spoken in the upper doab, that anyone can add to.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Words from Home">
+  <meta property="og:description" content="A growing dictionary of Khadi Boli, written the way it is spoken in the upper doab, that anyone can add to.">
+  <meta property="og:url" content="https://panwar.dev/khadi-boli/shabdkosh/">
+  <meta property="og:image" content="https://panwar.dev/images/blog_images/khadi-boli-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="dict.css">
+</head>
+<body>
+  <header class="top"><a href="../sayings/">← Part 2: Muhavare and idioms</a></header>
+
+  <main id="main" data-api="{{ site.comments_api }}">
+    <section class="hero">
+      <p class="kicker">Languages · Part 3 of 3</p>
+      <h1><span class="hi" lang="hi">शब्दकोश</span>Words from home</h1>
+      <p class="lede">A dictionary of Khadi Boli, written the way it's spoken. It starts with the words in our sayings, and it grows with the ones you remember.</p>
+    </section>
+
+    <section class="dict-tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="q" type="search" placeholder="Search in English, Hinglish or हिंदी: try roti, se or बहुत" autocomplete="off" spellcheck="false" aria-label="Search the dictionary">
+      </div>
+      <div class="filters" id="cats" role="group" aria-label="Filter by kind of word"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+    </section>
+
+    <section class="dict" id="dict"></section>
+
+    <section class="add" id="add-cta">
+      <div class="add-card">
+        <h2>Know a word we've missed?</h2>
+        <p>It takes a minute. Type it the way you say it, in English letters or in Devanagari, and we'll do the rest. Every word is checked before it appears.</p>
+        <button class="btn-go" type="button" data-open="word">Add a word</button>
+        <button class="btn-go ghost" type="button" data-open="saying">Add a saying</button>
+      </div>
+    </section>
+
+    <section class="contrib" id="add" hidden>
+      <form id="form" novalidate autocomplete="off">
+        <div class="c-main">
+          <ol class="steps" id="steps">
+            <li class="on"><button type="button" data-go="0"><b>1</b>The word</button></li>
+            <li><button type="button" data-go="1"><b>2</b>Meaning</button></li>
+            <li><button type="button" data-go="2"><b>3</b>Where</button></li>
+            <li><button type="button" data-go="3"><b>4</b>You</button></li>
+          </ol>
+
+          <fieldset class="step" data-step="0">
+            <div class="kindsw" role="radiogroup" aria-label="What are you adding?">
+              <label><input type="radio" name="kind" value="word" checked><span>A word</span></label>
+              <label><input type="radio" name="kind" value="saying"><span>A saying or idiom</span></label>
+            </div>
+            <label class="q" for="w-in" data-word="How do you say it?" data-saying="How does the saying go?">How do you say it?</label>
+            <p class="hint">Type it however you like. English letters work: we'll write it in Devanagari for you.</p>
+            <input class="big-in" id="w-in" type="text" placeholder="e.g. choj" autocapitalize="off" spellcheck="false" lang="hi">
+            <div class="dv" id="w-dv-wrap" hidden>
+              <label for="w-dv">In Devanagari <span class="m">· fix it here if it's not quite right</span></label>
+              <input class="dv-in big" id="w-dv" type="text" lang="hi" spellcheck="false">
+              <div class="tray" role="group" aria-label="Insert a letter">
+                <button type="button">ट</button><button type="button">ठ</button><button type="button">ड</button><button type="button">ढ</button><button type="button">ड़</button><button type="button">ण</button><button type="button">ं</button><button type="button">ँ</button><button type="button">्</button>
+              </div>
+              <p class="hint tip">Tip: a capital <b>T</b> or <b>D</b> gives ट or ड, so <i>roTTi</i> becomes <span lang="hi">रोट्टी</span>.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="1" hidden>
+            <label class="q" for="m-in" data-word="What does it mean?" data-saying="What does it mean?">What does it mean?</label>
+            <p class="hint">In English or Hindi, whichever is easier. A line or two is plenty.</p>
+            <textarea id="m-in" rows="3" placeholder="e.g. fussiness; making demands over simple things"></textarea>
+            <label class="q2" for="s-in" data-word="What's the everyday Hindi word for it?" data-saying="Is there a standard Hindi version?">What's the everyday Hindi word for it? <span class="opt">optional</span></label>
+            <input id="s-in" type="text" placeholder="e.g. nakhre" autocapitalize="off" spellcheck="false" lang="hi">
+            <div class="dv small" id="s-dv-wrap" hidden><label for="s-dv">In Devanagari</label><input class="dv-in" id="s-dv" type="text" lang="hi"></div>
+            <div data-only="word">
+              <label class="q2" for="e-in">Use it in a sentence <span class="opt">optional</span></label>
+              <input id="e-in" type="text" placeholder="e.g. hue ke choj hazaar" autocapitalize="off" spellcheck="false" lang="hi">
+              <div class="dv small" id="e-dv-wrap" hidden><label for="e-dv">In Devanagari</label><input class="dv-in" id="e-dv" type="text" lang="hi"></div>
+              <input id="x-in" type="text" placeholder="…and what the sentence means in English (optional)" aria-label="What the sentence means in English">
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="2" hidden>
+            <p class="q">Where have you heard it?</p>
+            <p class="hint">Tap every district where people say it. You can skip this.</p>
+            <div class="pick-map" id="pick-map"><p class="pick-name" id="pick-name" aria-live="polite">&nbsp;</p></div>
+            <div class="picked" id="picked"></div>
+            <label class="q2" for="else-in">Somewhere else? <span class="opt">optional</span></label>
+            <input id="else-in" type="text" placeholder="A town, village or district">
+          </fieldset>
+
+          <fieldset class="step" data-step="3" hidden>
+            <label class="q" for="n-in">How should we credit you?</label>
+            <p class="hint">Your name appears under the word. Leave it blank to stay anonymous.</p>
+            <input id="n-in" type="text" placeholder="Your name" autocomplete="name">
+            <label class="q2" for="em-in">Your email <span class="opt">optional</span></label>
+            <p class="hint">Only so we can ask you a question about the word. It's never shown.</p>
+            <input id="em-in" type="email" placeholder="you@example.com" autocomplete="email">
+            <input class="hp" id="hp" type="text" name="website" tabindex="-1" aria-hidden="true">
+            <label class="consent"><input type="checkbox" id="ok"><span>Share it under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, so anyone can use it with credit.</span></label>
+          </fieldset>
+
+          <p class="err" id="err" role="alert"></p>
+          <div class="nav">
+            <button type="button" class="btn-back" id="back">Back</button>
+            <button type="button" class="btn-go" id="next">Next</button>
+          </div>
+        </div>
+
+        <aside class="c-prev" aria-label="Preview">
+          <p class="label">How it will look</p>
+          <div id="preview"></div>
+        </aside>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <p class="hi" lang="hi">धन्यवाद!</p>
+        <h2>Thank you</h2>
+        <p id="done-msg">Your word is with us for a quick check. It will appear here once it's approved.</p>
+        <button class="btn-go" type="button" id="again">Add another</button>
+        <button class="btn-back" type="button" id="close">Back to the dictionary</button>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li>The first entries come from the muhavare and idioms in <a href="../sayings/">part 2</a>, and each one links to the saying it's heard in. Entries marked with a name were added by readers and checked before they appeared.</li>
+        <li>Standard Hindi equivalents follow common usage. Where a word has an older root, the note says so.</li>
+        <li>Contributions are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Use them freely, with credit.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="translit.js"></script>
+  <script src="words.js"></script>
+</body>
+</html>
